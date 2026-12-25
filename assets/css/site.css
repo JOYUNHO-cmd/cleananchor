@@ -41,7 +41,8 @@ p,li,dd,figcaption{text-wrap:pretty}
 /* 제목 */
 .h2{font-size:2.2rem;line-height:1.35;font-weight:900;letter-spacing:-.025em;color:var(--ink);text-align:center;text-wrap:balance}
 .h2 em,h1 em,.ceo-t em{color:var(--blue-t)}
-.h2 em{display:inline-block}
+.h2 em,.top h1 em{white-space:nowrap}
+.h2 em.w{white-space:normal}
 .h2 em.red{color:var(--red-t)}
 .sub{font-size:1.15rem;text-align:center;margin-top:.7rem;text-wrap:balance}
 .h2+*:not(.sub),.sub+*{margin-top:2.2rem}

@@ -62,7 +62,37 @@ def ver(rel):
         return rel + '?v=' + hashlib.md5(f.read()).hexdigest()[:8]
 
 
+# 한 글자 낱말이 줄 끝이나 줄 처음에 홀로 떨어지지 않게 곁의 낱말과 묶는다: '안 되는', '높은 곳', '할 수 있는'
+_TAG = re.compile(r'(<(script|style|title|textarea)\b.*?</\2>|<[^>]+>)', re.S)
+_PREV = '것|곳|데|뒤|전|후|중|분|날|장|번|층|겹|개|쪽'
+_POST = '은|는|이|가|을|를|도|만|에|의|나|께|과|와|이나|부터|까지|으로|에서|에는|에도|마다|처럼|입니다'
+_TIE = (re.compile(rf'(?<=[가-힣]) (?=(?:(?:{_PREV})(?:{_POST})?|때(?:는|도|마다|입니다)?|수|지|채|듯)(?![가-힣]))'),   # 앞말에 붙는 말
+        re.compile(rf'(?<![\w)’])(?!(?:{_PREV}|때|지|채|듯) )([가-힣]) (?=[가-힣])'),                                    # 뒷말에 붙는 말
+        re.compile(r'(?<=[ \xa0]수) (?=[있없])'))
+
+
+def loosen(w):
+    """묶인 말이 여섯 글자를 넘으면 좁은 휴대폰에서 넘치므로 앞에서부터 푼다"""
+    if '\xa0' in w and len(re.findall('[가-힣]', w)) > 6:
+        a, b = w.split('\xa0', 1)
+        return a + ' ' + loosen(b)
+    return w
+
+
+def tie(text):
+    part = _TAG.split(text)
+    for i in range(0, len(part), 3):
+        glued = i and re.match(r'</(em|a|b|i|strong|span)>', part[i - 2])      # 바로 앞 낱말에 붙은 토씨는 낱말로 보지 않는다
+        t = ('x' if glued else '') + part[i]
+        t = _TIE[1].sub('\\1\xa0', _TIE[0].sub('\xa0', t))
+        t = _TIE[2].sub('\xa0', t)[1 if glued else 0:]
+        part[i] = re.sub(r'[^\s<>]+(?:\xa0[^\s<>]+)+', lambda m: loosen(m.group()), t)
+    return ''.join(x for i, x in enumerate(part) if i % 3 != 2)
+
+
 def write(rel, text):
+    if rel.endswith('.html'):
+        text = tie(text)
     os.makedirs(os.path.dirname(p(rel)) or ROOT, exist_ok=True)
     with open(p(rel), 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
@@ -137,7 +167,7 @@ def compare(key, r='', link=True):
             f'<img src="{r}{b}" width="{w}" height="{h}" alt="작업 후: {esc(where)}" loading="lazy" draggable="false">'
             f'<img class="cmp-a" src="{r}{a}" width="{w}" height="{h}" alt="작업 전: {esc(where)}" loading="lazy" draggable="false">'
             f'<b class="tag tag-a">전</b><b class="tag tag-b">후</b><span class="cmp-bar" aria-hidden="true"><i></i></span>'
-            f'<input type="range" min="0" max="100" value="50" aria-label="{esc(where)}: 손잡이를 왼쪽과 오른쪽으로 밀어 전과 후를 비교합니다"></div>'
+            f'<input type="range" min="0" max="100" value="50" aria-label="{esc(where)}: 손잡이를 좌우로 밀어 전후를 비교합니다"></div>'
             f'<figcaption>{esc(where)}{more}</figcaption></figure>')
 
 
@@ -221,8 +251,8 @@ def cta(r=''):
     return f'''<section class="cta">{wave("wave-top")}
 <div class="wrap cta-in">
 <a class="cta-num" href="{TEL}" aria-label="전화하기 {S["tel"]}"><span>{a}</span><span>{b}</span><span>{c}</span></a>
-<div class="cta-t"><h2>어떤 청소인지 몰라도<br>전화로 물어보세요</h2>
-<p>보이는 대로 말씀해 주시면 됩니다. 통화가 어려우면 문자나 카카오톡으로 사진을 보내 주세요.</p>
+<div class="cta-t"><h2>무슨 청소인지 모르셔도<br>편하게 전화 주세요</h2>
+<p>보이는 대로 말씀해 주시면 됩니다. 통화가 어려우시면 문자나 카카오톡으로 사진을 보내 주세요.</p>
 <div class="cta-b"><a class="btn btn-white" href="{TEL}">{ic("phone")}전화하기</a><a class="btn btn-white" href="{SMS}">{ic("msg")}문자 보내기</a>
 <a class="btn btn-kakao" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카카오톡 상담</a><a class="btn btn-ghost" href="{r}contact.html">{ic("note")}견적 문의</a></div>
 <p class="cta-2">대표번호 <a href="{TEL2}">{S["tel2"]}</a></p></div>
@@ -262,7 +292,7 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
 <nav class="ft-n" aria-label="아래쪽 메뉴"><ul>{"".join(f'<li><a href="{r}service-{s["key"]}.html">{esc(s["name"])}</a></li>' for s in SERVICES)}</ul>
 <ul><li><a href="{r}about.html">회사 소개</a></li><li><a href="{r}cases.html">현장 사례</a></li><li><a href="{r}contact.html">견적 문의</a></li><li><a href="{S["kakao"]}" target="_blank" rel="noopener">카카오톡 채널</a></li><li><a href="{S["youtube"]}" target="_blank" rel="noopener">유튜브</a></li></ul></nav>
 <p class="ft-i">상호 {S["bizname"]} <i></i> 대표 {S["ceo"]} <i></i> 사업자등록번호 {S["biz"]}<br>주소 {S["addr"]} ({S["addr2"]})</p>
-<p class="ft-c">© {S["name"]}. 작업 사진과 영상은 모두 클린앵커 현장에서 찍었습니다.</p>
+<p class="ft-c">© {S["name"]}. 작업 사진과 영상은 모두 클린앵커가 일한 현장에서 찍었습니다.</p>
 </div></footer>
 <nav class="dock" aria-label="바로 문의"><a class="dock-t" href="{TEL}" aria-label="전화하기">{ic("phone")}전화</a><a class="dock-s" href="{SMS}" aria-label="문자 보내기">{ic("msg")}문자</a><a class="dock-k" href="{S["kakao"]}" target="_blank" rel="noopener" aria-label="카카오톡 상담">{ic("kakao")}카톡</a></nav>
 <div class="fab"><a class="fab-t" href="{TEL}" aria-label="전화하기 {S["tel"]}">{ic("phone")}전화</a><a class="fab-k" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카톡</a><a class="fab-u" href="#top">{ic("up")}맨 위로</a></div>'''
@@ -332,25 +362,25 @@ def home():
 <picture><source media="(max-width:700px)" srcset="assets/img/site/hero-m.webp"><img src="assets/img/site/hero-1600.webp" srcset="assets/img/site/hero-960.webp 960w, assets/img/site/hero-1600.webp 1600w, assets/img/site/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1441" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
 <div class="wrap hero-in"><p class="hero-k">서울·경기·인천 종합청소업체</p>
 <h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1>
-<p class="hero-p">외벽, 유리창, 식당 후드부터<br class="m"> 화재·침수 현장까지.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 확인합니다.</p>
+<p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p>
 <div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div></div>
 {wave("wave-btm")}</section>
 
-<section class="sec" id="services"><div class="wrap">{head("어떤 <em>청소</em>가 필요하세요?", "사진을 누르면 자세한 설명과 현장 사진이 나옵니다.")}
+<section class="sec" id="services"><div class="wrap">{head("어떤 <em>청소</em>를 찾으세요?", "사진을 누르면 자세한 설명과 현장 사진이 나옵니다.")}
 <div class="svcs">{cards}<div class="svc svc-q"><strong>무슨 청소인지<br>잘 모르시겠어요?</strong><span>보이는 대로 말씀해 주시면 알맞은 청소를 알려 드립니다.</span><a class="btn btn-white" href="{TEL}">{ic("phone")}전화로 물어보기</a></div></div>
 <p class="center">{motion_btn()}</p></div></section>
 
-<section class="strip" aria-label="클린앵커 한눈에 보기"><div class="wrap"><dl><div><dt>청소 분야</dt><dd><b>{len(SERVICES)}</b>가지</dd></div><div><dt>사진으로 공개한 현장</dt><dd><b>{len(CASES)}</b>곳</dd></div><div><dt>찾아가는 지역</dt><dd class="s">서울·경기·인천</dd></div></dl></div></section>
+<section class="strip" aria-label="클린앵커 한눈에 보기"><div class="wrap"><dl><div><dt>청소 분야</dt><dd><b>{len(SERVICES)}</b>가지</dd></div><div><dt>사진으로 보여 드리는 현장</dt><dd><b>{len(CASES)}</b>곳</dd></div><div><dt>찾아가는 지역</dt><dd class="s">서울·경기·인천</dd></div></dl></div></section>
 
-<section class="sec sky" id="compare"><div class="wrap">{head("<em>전과 후</em>를 직접 비교해 보세요", "손잡이를 왼쪽이나 오른쪽으로 밀어 보세요.")}
+<section class="sec sky" id="compare"><div class="wrap">{head("청소 <em>전후</em>를 비교해 보세요", "가운데 손잡이를 좌우로 밀어 보세요.")}
 <div class="tabs" data-tabs role="group" aria-label="비교할 현장 고르기">{"".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-tab="{k}">{esc(COMPARE[k][0])}</button>' for i, k in enumerate(tabs))}</div>
 <div class="cmp-s">{"".join(f'<div data-panel="{k}"{"" if i == 0 else " hidden"}>{compare(k)}</div>' for i, k in enumerate(tabs))}</div></div></section>
 
-<section class="sec" id="films"><div class="wrap">{head("영상으로 보는 <em>작업 현장</em>", "버튼을 누르면 영상이 나옵니다. 소리가 없는 영상입니다.")}
+<section class="sec" id="films"><div class="wrap">{head("영상으로 보는 <em>작업 현장</em>", "버튼을 누르면 영상이 나옵니다. 소리는 나지 않습니다.")}
 {film_box(["jamsil", "yangju", "wangsimni", "guro", "incheon"])}
 <p class="center"><a class="btn btn-line" href="{S["youtube"]}" target="_blank" rel="noopener">{ic("youtube")}유튜브에서 더 보기</a></p></div></section>
 
-<section class="sec sky flow" id="cases"><div class="wrap">{head("클린앵커가 다녀간 <em>현장</em>", "사진을 누르면 작업 전부터 마무리까지 순서대로 볼 수 있습니다.")}</div>
+<section class="sec sky flow" id="cases"><div class="wrap">{head("클린앵커가 다녀간 <em>현장</em>", "사진을 누르면 처음부터 마무리까지 순서대로 나옵니다.")}</div>
 {row(row1, "")}{row(row2, "mq-r")}
 <p class="center wrap"><a class="btn btn-navy" href="cases.html">현장 {len(CASES)}곳 모두 보기 {ic("arrow")}</a>{motion_btn()}</p></section>
 
@@ -367,14 +397,14 @@ def home():
 <section class="sec" id="regions"><div class="wrap">{head("이 지역에서 <em>작업했습니다</em>", "여기에 없는 동네도 전화로 물어보세요.")}<div class="regions">{regions}</div></div></section>
 {cta()}'''
     shell('index.html', '클린앵커 | 서울·경기·인천 종합청소업체',
-          f'외벽, 유리창, 식당 후드, 준공청소부터 화재·침수·유품정리까지. 상담부터 마감 검수까지 대표가 직접 확인합니다. 상담 {S["tel"]}',
+          f'외벽, 유리창, 식당 후드, 준공청소는 물론 화재·침수·유품정리도 맡습니다. 상담부터 마감 검수까지 대표가 직접 챙깁니다. 상담 {S["tel"]}',
           body, 'index.html', ld=[faq_ld(FAQ)])
 
 
 def ceo_block(r=''):
     return f'''<div class="ceo"><figure><img src="{r}assets/img/site/ceo.webp" width="736" height="856" alt="클린앵커 대표 {S["ceo"]}" loading="lazy"><figcaption>클린앵커 대표 <strong>{S["ceo"]}</strong></figcaption></figure>
 <div class="ceo-t"><h2>안녕하세요,<br>클린앵커 대표 <em>{S["ceo"]}</em>입니다.</h2>
-<p>맡기셨다면 제대로, 끝까지 합니다.</p><p>상담부터 현장 관리, 마감 검수까지 제가 직접 확인합니다.</p>
+<p>맡은 일은 제대로, 끝까지 합니다.</p><p>상담도 현장 관리도 마감 검수도 제가 직접 챙깁니다.</p>
 <p class="ceo-s">우리는 프로의 자세로 일합니다.</p></div></div>'''
 
 
@@ -383,7 +413,7 @@ def chain(items, r=''):
     out = []
     for i, (k, t, d) in enumerate(items, 1):
         im = f'<span class="st-p">{pic(k, t, r, "(max-width:700px) 80vw, 20rem")}</span>' if k else ''
-        out.append(f'<li{" class=has-p" if k else ""}><b class="st-n"><span class="vh">단계 </span>{i}</b><div class="st-c"><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>{im}</div></li>')
+        out.append(f'<li{" class=has-p" if k else ""}><b class="st-n">{i}<span class="vh">단계</span></b><div class="st-c"><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>{im}</div></li>')
     return f'<ol class="chain">{"".join(out)}</ol><img class="chain-a" src="{r}assets/img/brand/anchor.svg" width="500" height="610" alt="" loading="lazy">'
 
 
@@ -395,7 +425,7 @@ def service(s):
     jump = [('clips', '작업 영상')] if rest or has_film else []
     if s['compare']:
         jump.append(('compare', '전·후 비교'))
-    jump += [('cases', '현장 사례'), ('steps', '청소 순서'), ('scope', '포함되는 일'), ('faq', '묻고 답하기')]
+    jump += [('cases', '현장 사례'), ('steps', '청소 순서'), ('scope', '해 드리는 일'), ('faq', '묻고 답하기')]
     tone = ['', ' sky']
     n = [0]
 
@@ -408,28 +438,28 @@ def service(s):
 <div class="top-in"><div class="top-t"><h1>{esc(s["title"])}</h1><p>{lead}</p>
 <div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html?s={s["key"]}">무료 견적 문의 {ic("arrow")}</a></div></div>
 <div class="top-c">{clip(s["card"])}</div></div>
-<nav class="jump" aria-label="이 쪽에서 바로 찾기"><b>바로 찾기</b>{"".join(f'<a href="#{i}">{t}</a>' for i, t in jump)}</nav></div></section>''',
+<nav class="jump" aria-label="이 페이지에서 바로 찾기"><b>바로 찾기</b>{"".join(f'<a href="#{i}">{t}</a>' for i, t in jump)}</nav></div></section>''',
              sec('checks', head('이럴 때 <em>부르세요</em>') + f'<ul class="checks">{"".join(f"<li>{CK}<span>{esc(c)}</span></li>" for c in s["checks"])}</ul>{tags}')]
     if rest or has_film:
         g = f'<div class="clips">{"".join(clip(k) for k in rest)}</div><p class="center">{motion_btn()}</p>' if rest else ''
-        f = f'<h3 class="h3">버튼을 눌러 보는 영상</h3>{films_block(s["films"])}' if has_film else ''
+        f = f'<h3 class="h3">눌러서 보는 영상</h3>{films_block(s["films"])}' if has_film else ''
         parts.append(sec('clips', head('실제로 <em>이렇게</em> 작업합니다', '클린앵커가 직접 찍은 작업 영상입니다. 소리는 나지 않습니다.') + g + f))
     if s['compare']:
-        parts.append(sec('compare', head('<em>전과 후</em>를 직접 비교해 보세요', '손잡이를 왼쪽이나 오른쪽으로 밀어 보세요.') + f'<div class="cmps">{"".join(compare(k) for k in s["compare"])}</div>'))
+        parts.append(sec('compare', head('청소 <em>전후</em>를 비교해 보세요', '가운데 손잡이를 좌우로 밀어 보세요.') + f'<div class="cmps">{"".join(compare(k) for k in s["compare"])}</div>'))
     more = f'<p class="center"><a class="btn btn-navy" href="cases.html#{s["key"]}">사례 {len(cs)}곳 모두 보기 {ic("arrow")}</a></p>' if len(cs) > 6 else ''
-    parts.append(sec('cases', head(f'{esc(s["name"])} <em>현장 사례</em>', '사진을 누르면 작업 전부터 마무리까지 볼 수 있습니다.') + f'<div class="cases{" cases-2" if len(cs) == 2 else ""}">{"".join(case_card(c) for c in cs[:6])}</div>{more}'))
+    parts.append(sec('cases', head(f'{esc(s["name"])} <em>현장 사례</em>', '사진을 누르면 처음부터 마무리까지 순서대로 나옵니다.') + f'<div class="cases{" cases-2" if len(cs) == 2 else ""}">{"".join(case_card(c) for c in cs[:6])}</div>{more}'))
     parts.append(sec('steps', head('청소는 <em>이 순서</em>로 합니다') + chain(s['steps'])))
     note = f'<p class="note note-r"><strong>꼭 지켜 주세요</strong>{esc(s["notice"])}</p>' if s.get('notice') else ''
-    parts.append(sec('scope', head('어디까지 <em>포함</em>되나요?') + f'''<div class="scope">
-<div class="sc-in"><h3>기본으로 합니다</h3><ul>{"".join(f"<li>{CK}{esc(x)}</li>" for x in s["include"])}</ul></div>
+    parts.append(sec('scope', head('어디까지 <em>해 주시나요?</em>') + f'''<div class="scope">
+<div class="sc-in"><h3>기본으로 해 드립니다</h3><ul>{"".join(f"<li>{CK}{esc(x)}</li>" for x in s["include"])}</ul></div>
 <div class="sc-op"><h3>따로 말씀해 주세요</h3><ul>{"".join(f"<li>{PL}{esc(x)}</li>" for x in s["option"])}</ul></div>
 <div class="sc-te"><h3>상담할 때 알려 주세요</h3><ul>{"".join(f"<li>{CK}{esc(x)}</li>" for x in s["tell"])}</ul></div></div>
-{note}<p class="note"><strong>이런 점은 어렵습니다</strong>{esc(s["limit"])}</p>'''))
+{note}<p class="note"><strong>이런 것은 어렵습니다</strong>{esc(s["limit"])}</p>'''))
     parts.append(sec('faq', head('자주 묻는 <em>질문</em>') + faq_list(s['faq'])))
     others = ''.join(f'<a class="oth" href="service-{o["key"]}.html">{pic(o["hero"], "", sizes="9rem")}<strong>{esc(o["name"])}</strong></a>' for o in SERVICES if o is not s)
-    parts.append(sec('others', head('다른 청소도 <em>함께</em> 맡기실 수 있습니다') + f'<div class="oths">{others}</div>'))
+    parts.append(sec('others', head('다른 청소도 <em>함께</em> 맡기세요') + f'<div class="oths">{others}</div>'))
     ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': s['title'], 'description': s['one'], 'provider': {'@id': S['url'] + '#company'}, 'areaServed': ['서울특별시', '경기도', '인천광역시']}, faq_ld(s['faq'])]
-    shell(f'service-{s["key"]}.html', f'{s["title"]} | 클린앵커', f'{s["one"]} 서울·경기·인천 {s["name"]} 전후 사진과 작업 영상, 청소 순서를 볼 수 있습니다. 상담 {S["tel"]}',
+    shell(f'service-{s["key"]}.html', f'{s["title"]} | 클린앵커', f'{s["one"]} 서울·경기·인천 {s["name"]} 전후 사진과 작업 영상, 청소 순서를 담았습니다. 상담 {S["tel"]}',
           '\n'.join(parts) + cta(), 'service-' + s['key'], ld=ld)
 
 
@@ -441,12 +471,12 @@ def cases_index():
     # 서비스가 골고루 섞이도록 한 곳씩 번갈아 놓는다
     lanes = [[c for c in CASES if c['svc'] == s['key']] for s in SERVICES]
     mixed = [lane[i] for i in range(max(map(len, lanes))) for lane in lanes if i < len(lane)]
-    body = f'''<section class="top top-s"><div class="wrap">{crumbs([(None, "현장 사례")])}<h1>현장 사례 <em>{len(CASES)}곳</em></h1><p>모두 클린앵커가 작업하고 찍은 사진입니다. 보고 싶은 청소를 고르세요.</p></div></section>
+    body = f'''<section class="top top-s"><div class="wrap">{crumbs([(None, "현장 사례")])}<h1>현장 사례 <em>{len(CASES)}곳</em></h1><p>모두 클린앵커가 직접 일하고 찍은 사진입니다. 보고 싶은 청소를 골라 주세요.</p></div></section>
 <section class="sec"><div class="wrap"><div class="tabs tabs-f" data-filter role="group" aria-label="청소 종류 고르기">{fil}</div>
 <p class="count" aria-live="polite" data-count></p>
 <div class="cases" data-cases>{"".join(case_card(c) for c in mixed)}</div>
 <p class="center"><button type="button" class="btn btn-navy btn-l" data-more hidden>사례 더 보기</button></p></div></section>{cta()}'''
-    shell('cases.html', '현장 사례 | 클린앵커', f'클린앵커가 작업한 현장 {len(CASES)}곳의 전·중·후 사진. 외벽, 유리창, 식당 후드, 준공, 냄새제거, 화재, 유품정리 사례를 종류별로 볼 수 있습니다.', body, 'cases.html')
+    shell('cases.html', '현장 사례 | 클린앵커', f'클린앵커가 작업한 현장 {len(CASES)}곳의 전·중·후 사진입니다. 외벽, 유리창, 식당 후드, 준공, 냄새제거, 화재, 유품정리 사례를 종류별로 모았습니다.', body, 'cases.html')
 
 
 def case_page(c):
@@ -476,9 +506,9 @@ def case_page(c):
     priv = '<p class="note">사는 분의 사정을 생각해 지역은 시·구까지만 적었습니다.</p>' if c['svc'] == 'special' and any(k in c['id'] for k in ('belongings', 'clear', 'fire')) else ''
     body = f'''<section class="top top-s"><div class="wrap">{crumbs([("cases.html", "현장 사례"), (None, c["title"])], r)}<p class="top-k">{esc(c["region"])} · <a href="{r}service-{s["key"]}.html">{esc(s["name"])}</a></p><h1>{esc(c["title"])}</h1><p>{esc(c["summary"])}</p></div></section>
 <div class="sec"><div class="wrap one">{cm}{secs}{fi}{priv}
-<p class="hint">사진을 누르면 크게 볼 수 있습니다.<br class="m"> 돌아올 때는 뒤로 가기를 누르세요.</p>
+<p class="hint">사진을 누르면 크게 나옵니다.<br class="m"> 돌아올 때는 뒤로 가기를 누르세요.</p>
 <div class="pn"><a class="btn btn-line" href="{r}cases.html#{s["key"]}">{esc(s["name"])} 사례 목록</a><a class="btn btn-navy" href="{nx["id"]}.html">다음 현장 보기 {ic("arrow")}</a></div></div></div>
-<section class="sec sky"><div class="wrap">{head(f"비슷한 <em>{esc(s['name'])}</em> 현장")}<div class="cases">{"".join(case_card(x, r) for x in others)}</div></div></section>{cta(r)}'''
+<section class="sec sky"><div class="wrap">{head(f"비슷한 <em class='w'>{esc(s['name'])}</em> 현장")}<div class="cases">{"".join(case_card(x, r) for x in others)}</div></div></section>{cta(r)}'''
     shell(f'cases/{c["id"]}.html', f'{c["region"]} {c["title"]} | 클린앵커', f'{c["summary"]} 작업 전·중·후 사진 {len(c["photos"])}장.', body, 'cases.html', depth=1)
 
 
@@ -486,18 +516,18 @@ def case_page(c):
 def about():
     q = S['addr'].split(',')[0]
     body = f'''<section class="top"><div class="wrap">{crumbs([(None, "회사 소개")])}
-<div class="top-in top-a"><div class="top-t"><h1>닻처럼 <em>흔들림 없는</em> 청소</h1><p>닻은 거센 물결에도 배가 제자리를 지키게 하는 마지막 안전장치입니다. 클린앵커(Clean Anchor)라는 이름에는 소중한 공간을 든든히 지키겠다는 뜻을 담았습니다.</p></div>
+<div class="top-in top-a"><div class="top-t"><h1>닻처럼 <em>흔들림 없는</em> 청소</h1><p>배는 닻을 내리면 거센 물결에도 떠내려가지 않습니다. 소중한 공간을 닻처럼 든든히 지키겠다는 마음으로 클린앵커(Clean Anchor)라는 이름을 지었습니다.</p></div>
 <div class="top-l"><img src="assets/img/brand/logo-512.webp" width="512" height="512" alt="클린앵커 로고: 동그란 테두리 안의 남색 닻"></div></div></div></section>
 <section class="sec"><div class="wrap">{ceo_block()}</div></section>
-<section class="sec sky"><div class="wrap">{head("이름을 걸고 <em>찾아갑니다</em>", "차에도, 모자와 조끼에도 클린앵커 이름이 있습니다.")}
+<section class="sec sky"><div class="wrap">{head("이름을 걸고 <em>찾아갑니다</em>", "차에도, 모자와 조끼에도 클린앵커 이름을 달았습니다.")}
 <div class="duo-p"><figure><img src="assets/img/site/van.webp" width="{webp_size("assets/img/site/van.webp")[0]}" height="{webp_size("assets/img/site/van.webp")[1]}" alt="클린앵커 이름과 대표번호가 붙은 작업 차량" loading="lazy"><figcaption>현장에 도착한 클린앵커 차량</figcaption></figure>
-<figure>{pic("n04-5", "닻이 새겨진 모자와 클린앵커 조끼를 입고 소독하는 모습", sizes="(max-width:700px) 92vw, 22rem")}<figcaption>닻 모자와 클린앵커 조끼</figcaption></figure></div></div></section>
-<section class="sec"><div class="wrap">{head("현장에 맞는 <em>장비</em>를 씁니다", "모두 실제 작업 사진입니다.")}<ul class="gear">{"".join(f'<li><figure>{pic(k, t, sizes="(max-width:700px) 46vw, 17rem")}<figcaption><strong>{esc(t)}</strong><span>{esc(d)}</span></figcaption></figure></li>' for k, t, d in GEAR)}</ul></div></section>
+<figure>{pic("n04-5", "닻을 새긴 모자와 클린앵커 조끼 차림으로 소독하는 모습", sizes="(max-width:700px) 92vw, 22rem")}<figcaption>닻 모자와 클린앵커 조끼</figcaption></figure></div></div></section>
+<section class="sec"><div class="wrap">{head("현장에 맞는 <em>장비</em>를 씁니다", "모두 저희가 일하면서 찍은 사진입니다.")}<ul class="gear">{"".join(f'<li><figure>{pic(k, t, sizes="(max-width:700px) 46vw, 17rem")}<figcaption><strong>{esc(t)}</strong><span>{esc(d)}</span></figcaption></figure></li>' for k, t, d in GEAR)}</ul></div></section>
 <section class="sec sky" id="info"><div class="wrap">{head("회사 <em>정보</em>")}
 <dl class="info"><div><dt>상호</dt><dd>{S["bizname"]}</dd></div><div><dt>대표</dt><dd>{S["ceo"]}</dd></div><div><dt>사업자등록번호</dt><dd>{S["biz"]}</dd></div>
 <div><dt>대표번호</dt><dd><a href="{TEL2}">{S["tel2"]}</a></dd></div><div><dt>휴대전화</dt><dd><a href="{TEL}">{S["tel"]}</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:{S["email"]}">{S["email"]}</a></dd></div>
 <div class="wide"><dt>주소</dt><dd>{S["addr"]}<br>({S["addr2"]})<span class="maps"><a class="btn btn-s btn-line" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">{ic("pin")}네이버 지도로 보기</a><a class="btn btn-s btn-line" href="https://map.kakao.com/link/search/{q}" target="_blank" rel="noopener">{ic("pin")}카카오맵으로 보기</a></span></dd></div></dl></div></section>{cta()}'''
-    shell('about.html', '회사 소개 | 클린앵커', f'닻(Anchor)처럼 흔들림 없는 청소. 클린앵커 대표 {S["ceo"]}가 상담부터 현장 관리, 마감 검수까지 직접 확인합니다. 회사 정보와 실제 장비 사진.', body, 'about.html')
+    shell('about.html', '회사 소개 | 클린앵커', f'닻처럼 흔들림 없이 청소합니다. 상담부터 현장 관리, 마감 검수까지 {S["ceo"]} 대표가 직접 챙깁니다. 회사 정보와 장비 사진을 실었습니다.', body, 'about.html')
 
 
 # ───────── 견적 문의
@@ -508,36 +538,36 @@ def contact():
         return '<div class="chips">' + ''.join(f'<label><input type="{typ}" name="{name}" value="{esc(v)}"{f" data-k={k}" if k else ""}><span>{esc(v)}</span></label>' for k, v in items) + '</div>'
     svc = chips('svc', [(s['key'], s['name']) for s in SERVICES] + [('', '잘 모르겠어요')])
     place = chips('place', [('', x) for x in ('집', '가게·식당', '사무실', '건물 전체', '공장·창고', '그 밖의 곳')], 'radio')
-    when = chips('when', [('', x) for x in ('되도록 빨리', '이번 달 안', '천천히', '아직 모르겠어요')], 'radio')
-    body = f'''<section class="top top-s"><div class="wrap">{crumbs([(None, "견적 문의")])}<h1>무료 견적 <em>문의</em></h1><p>가장 빠른 방법은 전화입니다. 통화가 어려우면 문자나 카카오톡으로 사진을 보내 주세요.</p></div></section>
+    when = chips('when', [('', x) for x in ('되도록 빨리', '이번 달 안에', '급하지 않아요', '아직 모르겠어요')], 'radio')
+    body = f'''<section class="top top-s"><div class="wrap">{crumbs([(None, "견적 문의")])}<h1>무료 견적 <em>문의</em></h1><p>전화가 가장 빠릅니다. 통화가 어려우시면 문자나 카카오톡으로 사진을 보내 주세요.</p></div></section>
 <section class="sec"><div class="wrap con">
 <div class="con-l"><a class="con-n" href="{TEL}" aria-label="전화하기 {S["tel"]}"><span>{a}</span><span>{b}</span><span>{c}</span></a>
 <div class="con-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}전화하기</a><a class="btn btn-blue btn-l" href="{SMS}">{ic("msg")}문자 보내기</a><a class="btn btn-kakao btn-l" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카카오톡 상담</a><a class="btn btn-line btn-l" href="mailto:{S["email"]}">{ic("mail")}이메일 보내기</a></div>
 <dl class="con-i"><div><dt>대표번호</dt><dd><a href="{TEL2}">{S["tel2"]}</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:{S["email"]}">{S["email"]}</a></dd></div></dl>
-<div class="con-p"><h2>이런 사진이면 충분합니다</h2><ol><li>멀리서 전체가 나오게 한 장</li><li>더러운 곳을 가까이서 두세 장</li><li>창문이나 벽은 건물 바깥에서 한 장</li></ol></div></div>
-<form class="form" data-form novalidate><h2>견적 신청서</h2><p class="form-p">눌러서 고르시면 보낼 글이 저절로 만들어집니다.</p>
-<fieldset><legend>1. 어떤 청소가 필요하세요? <i>여러 개 고를 수 있습니다</i></legend>{svc}<p class="err" data-err="svc" hidden>청소 종류를 하나 이상 골라 주세요. 모르시면 <span class="nb">‘잘 모르겠어요’를</span> 누르세요.</p></fieldset>
-<fieldset><legend>2. 어떤 곳인가요?</legend>{place}</fieldset>
-<div class="fld"><label for="f-area">3. 지역이 어디인가요?</label><input id="f-area" name="area" type="text" autocomplete="off" placeholder="예) 서울 강서구 화곡동"><p class="err" data-err="area" hidden>지역을 적어 주세요. 동네 이름만 적으셔도 됩니다.</p></div>
+<div class="con-p"><h2>사진은 이렇게 찍어 주세요</h2><ol><li>멀리서 전체가 나오게 한 장</li><li>더러운 곳을 가까이서 두세 장</li><li>창문이나 벽은 건물 바깥에서 한 장</li></ol></div></div>
+<form class="form" data-form novalidate><h2>견적 신청서</h2><p class="form-p">해당하는 것을 누르시면 보낼 글을 대신 써 드립니다.</p>
+<fieldset><legend>1. 어떤 청소를 맡기시겠어요? <i>여러 개 고르셔도 됩니다</i></legend>{svc}<p class="err" data-err="svc" hidden>어떤 청소인지 골라 주세요. 모르시면 <span class="nb">‘잘 모르겠어요’를</span> 누르세요.</p></fieldset>
+<fieldset><legend>2. 어떤 곳을 청소할까요?</legend>{place}</fieldset>
+<div class="fld"><label for="f-area">3. 어느 동네인가요?</label><input id="f-area" name="area" type="text" autocomplete="off" placeholder="예) 서울 강서구 화곡동"><p class="err" data-err="area" hidden>지역을 적어 주세요. 동네 이름만 적으셔도 됩니다.</p></div>
 <fieldset><legend>4. 언제가 좋으세요?</legend>{when}</fieldset>
-<div class="fld"><label for="f-memo">5. 하고 싶은 말씀 <i>안 적으셔도 됩니다</i></label><textarea id="f-memo" name="memo" rows="4" placeholder="예) 2층 건물이고 앞쪽 벽에 검은 얼룩이 있어요"></textarea></div>
+<div class="fld"><label for="f-memo">5. 더 하실 말씀 <i>적지 않으셔도 됩니다</i></label><textarea id="f-memo" name="memo" rows="4" placeholder="예) 2층 건물이고 앞쪽 벽에 검은 얼룩이 있어요"></textarea></div>
 <div class="fld2"><div class="fld"><label for="f-name">6. 성함</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="예) 홍길동"></div>
-<div class="fld"><label for="f-tel">7. 연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678"><p class="err" data-err="tel" hidden>전화번호를 숫자 9~11자리로 적어 주세요.</p></div></div>
+<div class="fld"><label for="f-tel">7. 연락처</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678"><p class="err" data-err="tel" hidden>전화번호를 다시 확인해 주세요. 숫자로 9~11자리입니다.</p></div></div>
 <button type="submit" class="btn btn-navy btn-l btn-w">보낼 글 만들기</button>
-<p class="form-n">적으신 내용은 이 홈페이지에 저장되지 않습니다.</p>
+<p class="form-n">적으신 내용은 이 홈페이지에 남지 않습니다.</p>
 <div class="out" data-out hidden tabindex="-1"><h3>이 글을 보내 주세요</h3><pre data-text></pre>
 <div class="out-b"><a class="btn btn-blue btn-l" data-sms href="{SMS}">{ic("msg")}문자로 보내기</a><button type="button" class="btn btn-line btn-l" data-copy>{ic("copy")}<span>글 복사하기</span></button><a class="btn btn-kakao btn-l" data-kakao href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}복사하고 카톡 열기</a><a class="btn btn-line btn-l" data-mail href="mailto:{S["email"]}">{ic("mail")}이메일로 보내기</a></div>
 <p class="form-n" data-tip></p></div></form></div></section>
-<section class="sec sky"><div class="wrap">{head("견적은 <em>이런 점</em>을 보고 정합니다")}<ul class="cost">{"".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in COST)}</ul>
-<p class="note"><strong>비용이 달라질 수 있는 경우</strong>처음 알려 주신 것보다 공간이나 간판이 더 있을 때, 버릴 것이 예상보다 많을 때, 스카이차가 필요해질 때입니다. 작업 전에 먼저 설명하고, 동의하신 뒤에 진행합니다.</p></div></section>
+<section class="sec sky"><div class="wrap">{head("견적은 <em>이렇게</em> 정합니다")}<ul class="cost">{"".join(f"<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>" for t, d in COST)}</ul>
+<p class="note"><strong>비용이 달라질 때도 있습니다</strong>처음 말씀하신 것보다 공간이나 간판이 더 있거나, 버릴 짐이 많거나, 스카이차를 불러야 할 때입니다. 그럴 때는 작업하기 전에 말씀드리고, 동의하셔야 시작합니다.</p></div></section>
 <section class="sec"><div class="wrap">{head("자주 묻는 <em>질문</em>")}{faq_list(FAQ)}</div></section>'''
     shell('contact.html', '견적 문의 | 클린앵커', f'클린앵커 무료 견적 문의. 전화·문자 {S["tel"]}, 대표번호 {S["tel2"]}, 카카오톡 채널. 사진을 보내 주시면 상담해 드립니다.', body, 'contact.html')
 
 
 def notfound():
-    body = f'''<section class="top top-s nf"><div class="wrap"><h1>찾으시는 쪽이 없습니다</h1><p>주소가 바뀌었거나 잘못 적혔을 수 있습니다. 아래에서 다시 골라 주세요.</p>
+    body = f'''<section class="top top-s nf"><div class="wrap"><h1>찾으시는 페이지가 없습니다</h1><p>주소가 바뀌었거나 잘못 적힌 것 같습니다. 아래에서 다시 골라 주세요.</p>
 <div class="hero-b"><a class="btn btn-navy btn-l" href="index.html">홈으로 가기</a><a class="btn btn-line btn-l" href="cases.html">현장 사례 보기</a><a class="btn btn-line btn-l" href="{TEL}">{ic("phone")}전화하기</a></div></div></section>'''
-    shell('404.html', '찾으시는 쪽이 없습니다 | 클린앵커', '주소가 바뀌었거나 잘못 적혔을 수 있습니다.', body, base=urlsplit(S['url']).path)
+    shell('404.html', '찾으시는 페이지가 없습니다 | 클린앵커', '주소가 바뀌었거나 잘못 적힌 것 같습니다.', body, base=urlsplit(S['url']).path)
 
 
 # ───────── 검사

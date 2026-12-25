@@ -250,16 +250,16 @@
         bad.closest('fieldset,.fld').scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' });
         return;
       }
-      var rows = [['필요한 청소', picked('svc')], ['장소', picked('place')], ['지역', area.value.trim()], ['희망 시기', picked('when')],
-        ['하고 싶은 말씀', form.memo.value.trim()], ['성함', form.elements['name'].value.trim()], ['연락처', tel.value.trim()]];
+      var rows = [['청소 종류', picked('svc')], ['장소', picked('place')], ['지역', area.value.trim()], ['원하는 때', picked('when')],
+        ['더 하고 싶은 말', form.memo.value.trim()], ['이름', form.elements['name'].value.trim()], ['전화번호', tel.value.trim()]];
       var text = '[클린앵커 견적 문의]\n' + rows.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       pre.textContent = text;
       var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       sms.href = num + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
       mail.href = to + '?subject=' + encodeURIComponent('[견적 문의] ' + picked('svc') + ' / ' + area.value.trim()) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
       var phone = matchMedia('(pointer:coarse)').matches;
-      tip.textContent = phone ? '문자 창이 열리면 사진을 함께 붙여 보내 주세요. 보내기 단추는 직접 누르셔야 합니다.'
-        : '컴퓨터에서는 문자 창이 열리지 않을 수 있습니다. 글을 복사해 카카오톡이나 이메일로 보내 주세요.';
+      tip.textContent = phone ? '문자 창이 열리면 사진도 함께 붙여 주세요. 보내기 버튼은 직접 누르셔야 합니다.'
+        : '컴퓨터에서는 문자 창이 열리지 않기도 합니다. 글을 복사해 카카오톡이나 이메일로 보내 주세요.';
       $('span', copy).textContent = '글 복사하기';
       out.hidden = false;
       out.focus({ preventScroll: true });
@@ -267,11 +267,11 @@
     });
     copy.addEventListener('click', function () {
       copyText().then(function () { $('span', copy).textContent = '복사했습니다'; tip.textContent = '카카오톡이나 문자 창에 붙여 넣어 보내 주세요.'; },
-        function () { tip.textContent = '복사가 막혀 있습니다. 위 글을 길게 눌러 직접 복사해 주세요.'; });
+        function () { tip.textContent = '복사가 되지 않습니다. 위 글을 길게 눌러 직접 복사해 주세요.'; });
     });
     kakao.addEventListener('click', function () {
       copyText().then(function () { tip.textContent = '글을 복사했습니다. 카카오톡 채팅창에 붙여 넣어 보내 주세요.'; },
-        function () { tip.textContent = '복사가 막혀 있습니다. 위 글을 길게 눌러 직접 복사해 주세요.'; });
+        function () { tip.textContent = '복사가 되지 않습니다. 위 글을 길게 눌러 직접 복사해 주세요.'; });
     });
     $$('input[name=svc]', form).forEach(function (i) { i.addEventListener('change', function () { if (picked('svc')) err('svc', false); }); });
     form.area.addEventListener('input', function () { if (form.area.value.trim()) err('area', false, form.area); });
