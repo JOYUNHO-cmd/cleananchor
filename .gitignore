@@ -1,0 +1,8 @@
+.playwright-mcp/
+.claude/
+.env
+.env.*
+*.zip
+*.log
+Thumbs.db
+desktop.ini
