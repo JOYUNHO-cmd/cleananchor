@@ -50,7 +50,7 @@ python tools/build.py
 | `assets/img/case` | 현장 사진 301장 |
 | `assets/img/compare` | 손잡이로 밀어 보는 전·후 사진 12쌍 (`-a` 전, `-b` 후) |
 | `assets/video/clip` | 움직이는 사진 33개. GIF보다 선명하고 가벼운 소리 없는 mp4이며, 화면에 보일 때만 재생합니다 |
-| `assets/video/film` | 눌러서 보는 영상 6개 |
+| `assets/video/film` | 눌러서 보는 영상 11개. 이 가운데 `window`, `paju`, `yeouido`, `seongnam`, `gym` 다섯 개는 끝에 상담 전화번호가 나오므로, 번호가 바뀌면 영상도 바꿔야 합니다 |
 | `assets/img/brand` | 로고, 앱 아이콘, 공유할 때 보이는 그림 `og.jpg` |
 
 ## 견적 신청서

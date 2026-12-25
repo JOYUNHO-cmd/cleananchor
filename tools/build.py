@@ -173,8 +173,9 @@ def film_box(keys, r=''):
         for i, k in enumerate(keys):
             t, sec, _ = FILMS[k]
             w, h = webp_size(f'assets/video/film/{k}.webp')
+            lo = ' class="lo"' if w * 4 == h * 3 else ''  # 위에 자막 띠가 있는 영상은 작은 사진에서 띠를 뺀다
             out.append(f'<li><button type="button" data-src="{r}assets/video/film/{k}" data-ar="{w / h:.4f}" aria-pressed="{"true" if i == 0 else "false"}">'
-                       f'<img src="{r}assets/video/film/{k}.webp" width="{w}" height="{h}" alt="" loading="lazy">'
+                       f'<img{lo} src="{r}assets/video/film/{k}.webp" width="{w}" height="{h}" alt="" loading="lazy">'
                        f'<span><strong>{esc(t)}</strong><small>{sec}초 영상</small></span></button></li>')
         out.append('</ol>')
     out.append('</div>')

@@ -40,7 +40,7 @@ CLIPS = {
     'wall-ground': '서울 왕십리, 바닥 이끼를 밀어내는 모습',
     'win-soap': '서울 성수, 거품으로 때를 불리는 모습',
     'win-squeegee': '서울 강남, 물기를 걷어 내는 모습',
-    'win-cafe': '경기 남양주, 음식점 유리를 닦는 모습',
+    'win-cafe': '경기 남양주, 물기를 걷은 자리가 맑아지는 모습',
     'win-inside': '서울 강남, 사무실 유리문을 닦는 모습',
     'turf-wide': '경기 파주, 잔디 속 먼지를 빨아들이는 모습',
     'turf-side': '경기 파주, 구역을 나눠 지나가는 모습',
@@ -61,7 +61,7 @@ CLIPS = {
     'odor-spray': '서울 여의도, 바닥까지 소독하는 모습',
     'odor-room': '서울 강남, 불이 났던 방에 약품을 뿌리는 모습',
     'odor-hall': '서울 강남, 복도에 약품을 뿌리는 모습',
-    'sp-gym': '인천, 천장 그을음을 닦는 모습',
+    'sp-gym': '인천, 불이 났던 천장에 약품을 뿌리는 모습',
     'sp-clear': '경기 광주, 쌓인 짐을 치우는 모습',
     'sp-yard': '경기 광주, 비운 뒤 바닥을 씻는 모습',
 }
@@ -73,6 +73,11 @@ FILMS = {
     'guro': ('서울 구로 식당 후드 청소', 23, 'guro-hood'),
     'incheon': ('인천 신축 건물 준공 외벽청소', 35, 'incheon-completion-wall'),
     'namyangju': ('경기 남양주 중식당 후드 청소', 9, 'namyangju-hood'),
+    'window': ('유리창은 이렇게 닦습니다', 32, 'seongsu-building-window'),
+    'paju': ('경기 파주 실내 인조잔디 청소', 24, 'paju-turf'),
+    'yeouido': ('서울 여의도 실내 냄새 제거', 24, 'yeouido-odor'),
+    'seongnam': ('경기 성남 주택 화재 복구 청소', 27, 'seongnam-fire'),
+    'gym': ('인천 헬스장 화재 그을음 제거', 26, 'incheon-gym-fire'),
 }
 
 # 서비스 7가지
@@ -109,7 +114,7 @@ SERVICES = [
         checks=['창밖이 뿌옇게 보여요', '높아서 바깥쪽을 못 닦아요', '유리에 물때와 빗물 자국이 남았어요', '가게 유리에 먼지와 손자국이 많아요'],
         tags=None,
         clips=['win-soap', 'win-squeegee', 'win-cafe', 'win-inside'],
-        compare=['shop-window', 'living-window'], films=[],
+        compare=['shop-window', 'living-window'], films=['window'],
         steps=[
             ('g07-1', '유리와 주변을 살핍니다', '몇 층인지, 바깥쪽에 손이 닿는지, 난간이나 전깃줄이 있는지 봅니다.'),
             ('j02-4', '창틀 먼지부터 긁어냅니다', '틈에 낀 흙먼지를 먼저 빼야 유리에 다시 묻지 않습니다.'),
@@ -132,7 +137,7 @@ SERVICES = [
         lead='겉만 쓸면 속에 낀 먼지는 그대로 남습니다.\n빨아들이고, 문지르고, 더러워진 물까지 뽑아냅니다.',
         checks=['밟으면 먼지가 올라와요', '카페트에서 퀴퀴한 냄새가 나요', '커피나 음식 얼룩이 남았어요', '인조잔디에 털과 먼지가 엉켰어요'],
         tags=None,
-        clips=['turf-wide', 'turf-side', 'turf-near'], compare=[], films=[],
+        clips=['turf-wide', 'turf-side', 'turf-near'], compare=[], films=['paju'],
         steps=[
             ('c01-2', '먼지부터 빨아들입니다', '물을 쓰기 전에 마른 먼지와 모래를 먼저 없앱니다.'),
             ('c01-3', '회전 장비로 문지릅니다', '세정제를 쓰며 털 사이에 낀 때를 불립니다.'),
@@ -204,7 +209,7 @@ SERVICES = [
         checks=['탄 냄새가 며칠째 안 빠져요', '비워 둔 집에서 퀴퀴한 냄새가 나요', '환기해도 냄새가 다시 올라와요', '가게에 오신 손님이 냄새를 물어봐요'],
         tags=None,
         clips=['odor-hall', 'odor-fog', 'odor-spray', 'odor-room'],
-        compare=[], films=[],
+        compare=[], films=['yeouido'],
         steps=[
             ('n02-2', '냄새가 시작된 곳을 찾습니다', '바닥 틈, 천장, 배관 둘레를 차례로 살핍니다.'),
             ('n04-1', '먼지와 겉때를 걷어 냅니다', '냄새가 밴 먼지를 그대로 두면 약품을 써도 다시 올라옵니다.'),
@@ -229,7 +234,7 @@ SERVICES = [
         checks=['불이 난 뒤 그을음과 냄새가 남았어요', '물에 잠겨서 어디부터 할지 모르겠어요', '유품을 혼자 정리하기 어려워요', '쌓인 짐과 쓰레기를 치우고 싶어요'],
         tags=('이런 현장을 맡았습니다', ['화재 그을음', '침수', '유품정리', '쓰레기집', '벽 곰팡이', '높은 곳 먼지', '탄 냄새']),
         clips=['sp-gym', 'sp-clear', 'sp-yard', 'odor-room'],
-        compare=['room-fire', 'basement'], films=[],
+        compare=['room-fire', 'basement'], films=['seongnam', 'gym'],
         steps=[
             ('t05-1', '안전부터 확인합니다', '전기와 가스가 잠겼는지, 무너질 곳은 없는지 먼저 봅니다.'),
             ('t02-4', '남길 것과 버릴 것을 나눕니다', '하나씩 확인하며 담습니다. 남겨야 할 물건은 미리 말씀해 주세요.'),

@@ -155,7 +155,7 @@
       if (p) p.catch(function () { /* 브라우저가 막으면 조절 단추로 직접 재생한다 */ });
     }
     go.addEventListener('click', function () { play(); v.focus({ preventScroll: true }); });
-    v.addEventListener('ended', function () { v.controls = false; go.hidden = false; $('span', go).textContent = '다시 보기'; });
+    v.addEventListener('ended', function () { v.controls = false; go.hidden = false; go.classList.add('again'); $('span', go).textContent = '다시 보기'; });
     $$('.film-l button', f).forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.film-l button', f).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
