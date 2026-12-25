@@ -1,51 +1,63 @@
-# 클린앵커(Clean Anchor) 홈페이지 패키지 안내서
+# 클린앵커 홈페이지
 
-이 압축 파일에는 클린앵커 개편 홈페이지의 독립 실행 HTML 파일, 개별 SVG 브랜드 로고·파비콘, 그리고 추후 실제 현장 사진·영상으로 쉽게 교체할 수 있는 이미지 에셋 폴더가 들어 있습니다.
+종합청소업체 클린앵커의 홈페이지입니다.
+주소: https://joyunho-cmd.github.io/cleananchor/
 
-## 1. 폴더 및 파일 구성
+`main` 가지에 올리면 GitHub Pages가 1~2분 안에 위 주소에 반영합니다.
 
-```text
-cleananchor/
-├── index.html                   # 이미지·CSS·JS·SVG 로고가 모두 내장된 독립 단일 파일 (바로 실행 가능)
-├── brand/
-│   ├── logo_cleananchor_dark.svg   # 밝은 배경/스크롤 헤더/문서용 다크 네이비 로고
-│   ├── logo_cleananchor_white.svg  # 어두운 배경/히어로 오버레이/푸터용 화이트 로고
-│   └── favicon.svg                 # 브라우저 탭 파비콘용 앵커 심볼
-├── assets/                      # 현재 사용 중인 시각 참고용 이미지 원본 (권장 비율 기준)
-│   ├── hero.jpg                    # 히어로 배경 (권장 16:9 / 1920x1080px)
-│   ├── glass.jpg                   # 유리창·외벽 대표컷 (권장 16:10 또는 4:3 / 1200x750px)
-│   ├── commercial.jpg              # 상업시설·영상 썸네일 슬롯 (권장 16:9 / 1280x720px)
-│   └── restoration.jpg             # 화재·침수·장비 대표컷 (권장 4:3 / 1200x900px)
-└── README.md                    # 본 안내서
+## 쪽 구성
+
+| 쪽 | 파일 |
+| --- | --- |
+| 홈 | `index.html` |
+| 회사 소개 | `about.html` |
+| 서비스 7가지 | `service-wall` 외벽 · `service-window` 유리창 · `service-carpet` 카페트·인조잔디 · `service-completion` 준공 · `service-commercial` 상업시설 · `service-odor` 냄새 · `service-special` 특수 |
+| 현장 사례 52곳 | `cases.html`(목록), `cases/` 폴더(현장마다 한 쪽) |
+| 견적 문의 | `contact.html` |
+| 없는 주소로 왔을 때 | `404.html` |
+
+위 `.html` 파일은 모두 자동으로 만들어집니다. **직접 고치면 다음에 만들 때 지워지므로** 아래 내용 파일을 고칩니다.
+
+## 내용 고치기
+
+| 바꿀 것 | 고칠 파일 |
+| --- | --- |
+| 전화번호, 이메일, 주소, 카카오톡·유튜브 주소 | `tools/content_site.py` 맨 위 `SITE` |
+| 서비스 설명, 자주 묻는 질문, 진행 순서, 작업 지역 | `tools/content_site.py` |
+| 현장 사례(글, 사진 설명, 순서) | `tools/content_cases.py` |
+| 쪽의 짜임새와 버튼 | `tools/build.py` |
+| 색, 글자 크기, 배치 | `assets/css/site.css` (맨 위에 색 이름이 모여 있습니다) |
+| 움직임, 견적 신청서 동작 | `assets/js/site.js` |
+
+고친 뒤 이 폴더에서 아래를 실행하면 64쪽을 새로 만들고, 빠진 파일과 끊긴 링크를 검사합니다. Python 말고 따로 설치할 것은 없습니다.
+
+```powershell
+python tools/build.py
 ```
 
-## 2. 바로 열어보는 방법
+## 현장 사례 하나 더 넣기
 
-- `index.html` 파일을 더블클릭해 **Chrome, Edge, Safari** 등 웹 브라우저에서 바로 여시면 됩니다.
-- 별도 서버나 설치 과정 없이 6개 화면(홈 / 회사소개 / 서비스·체크리스트 / 청소현장 사례 / 이용안내·FAQ / 견적문의·위치), 필터·검색, 상담 요약기, Google 지도 링크가 모두 동작합니다.
+1. 사진을 두 크기의 webp로 저장합니다. 예: `assets/img/case/w20-1.webp`(긴 쪽 1400), `assets/img/case/w20-1-s.webp`(긴 쪽 760)
+2. `tools/content_cases.py`에 다른 현장 한 덩어리를 복사해 붙이고 이름, 지역, 글, 사진 번호를 바꿉니다. 단계는 `전`, `중`, `후`입니다.
+3. `python tools/build.py`를 실행합니다. 사례 목록, 서비스 쪽, 현장 수가 함께 바뀝니다.
 
-## 3. 실제 현장 사진·영상으로 교체하는 방법
+사진을 올리기 전에 **얼굴, 차 번호판, 다른 가게 전화번호**가 보이는지 확인하고 가립니다. 화재·유품정리처럼 조심스러운 현장은 지역을 시·구까지만 적습니다.
 
-### A. 사진 교체 (`ASSET_IMAGES` 객체)
-`index.html` 파일을 메모장이나 코드 에디터(VS Code 등)로 열고 **`ASSET_IMAGES`** 를 검색하세요.
+## 사진과 영상
 
-```js
-var ASSET_IMAGES = {
-  hero: './assets/hero.jpg',            // 히어로 배너 배경 (16:9, 1920x1080 권장)
-  glass: './assets/glass.jpg',          // 유리창·외벽 서비스 대표컷 (16:10 또는 4:3)
-  commercial: './assets/commercial.jpg',// 상업시설·영상 썸네일 (16:9)
-  restoration: './assets/restoration.jpg'// 화재·침수·장비 대표컷 (4:3)
-};
-```
+| 폴더 | 내용 |
+| --- | --- |
+| `assets/img/case` | 현장 사진 301장 |
+| `assets/img/compare` | 손잡이로 밀어 보는 전·후 사진 12쌍 (`-a` 전, `-b` 후) |
+| `assets/video/clip` | 움직이는 사진 33개. GIF보다 선명하고 가벼운 소리 없는 mp4이며, 화면에 보일 때만 재생합니다 |
+| `assets/video/film` | 눌러서 보는 영상 6개 |
+| `assets/img/brand` | 로고, 앱 아이콘, 공유할 때 보이는 그림 `og.jpg` |
 
-- 준비하신 실제 현장 사진을 `assets/` 폴더에 같은 파일명으로 덮어쓰거나, 업로드된 이미지 URL(또는 `./assets/파일명.jpg`)로 위 값을 바꿔 주시면 됩니다.
-- 모든 미디어 슬롯은 `aspect-ratio`와 `object-cover`가 적용되어 있어 해상도가 달라도 비율이 깨지지 않습니다.
+## 견적 신청서
 
-### B. 현장 영상 / YouTube 링크 교체
-- 홈 화면의 **FIELD VIDEO & SHORTS** 섹션(`16:9 VIDEO SLOT`) 내부 `<img>` 영역을 `<iframe src="https://www.youtube.com/embed/영상ID" class="w-full h-full" allowfullscreen></iframe>` 또는 `<video src="./assets/field.mp4" controls class="w-full h-full object-cover"></video>`로 교체하시면 됩니다.
-- 유튜브 채널 주소 변경이 필요하면 HTML 내에서 `https://m.youtube.com/@cleananchor/shorts` 를 검색해 수정하세요.
+서버가 없으므로 신청서를 저장하거나 대신 보내지 않습니다. 고른 내용을 글로 만들어 문자, 카카오톡, 이메일로 손님이 직접 보내게 합니다.
 
-## 4. 실제 도메인(`cleananchor.com`) 배포 전 권장 사항
+## 예전 파일
 
-- 현재 상담 폼은 개인정보를 외부 서버로 자동 전송하지 않는 **요청 내용 미리보기(복사·문자·이메일·카카오톡 연동)** 방식입니다. 실서비스 운영 시 자동 알림톡/이메일 접수 서버(웹훅 등)를 연결하면 전환율이 더욱 높아집니다.
-- `assets/` 폴더의 실제 파일 경로로 연결해 배포할 때는 `index.html`을 `assets/`, `brand/` 폴더와 함께 호스팅 루트에 업로드하시면 됩니다.
+`assets/hero.jpg`, `glass.jpg`, `commercial.jpg`, `restoration.jpg`와 `brand/` 폴더는 예전 홈페이지에서 쓰던 것으로, 지금은 쓰지 않습니다.
+예전 홈페이지는 `git show d42c290:index.html`로 다시 볼 수 있습니다.

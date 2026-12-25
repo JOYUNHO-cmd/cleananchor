@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joyunho-cmd.github.io/cleananchor/sitemap.xml
