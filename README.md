@@ -60,6 +60,9 @@ python tools/build.py
 | `assets/video/clip` | 움직이는 사진 33개. GIF보다 선명하고 가벼운 소리 없는 mp4이며, 화면에 보일 때만 재생합니다 |
 | `assets/video/film` | 눌러서 보는 영상 11개. 이 가운데 `window`, `paju`, `yeouido`, `seongnam`, `gym` 다섯 개는 끝에 상담 전화번호가 나오므로, 번호가 바뀌면 영상도 바꿔야 합니다 |
 | `assets/img/brand` | 로고, 앱 아이콘, 공유할 때 보이는 그림 `og.jpg` |
+| `assets/img/site` | 홈 첫 화면 사진(`hero-wide` 넓은 화면, `hero-phone` 휴대폰), 대표 사진, 차량 사진 |
+
+홈 첫 화면은 사진 속 파란 유리창 위에 흰 글씨를, 그 아래 흰 벽 위에 단추를 놓았습니다. 사진을 바꿀 때는 글씨가 놓일 곳이 어두운 사진을 고르고, `assets/css/site.css`의 `첫 화면` 부분에서 유리창이 끝나는 높이(63.7%)를 새 사진에 맞게 고칩니다.
 
 ## 견적 신청서
 

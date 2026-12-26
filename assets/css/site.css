@@ -110,18 +110,19 @@ p,li,dd,figcaption{text-wrap:pretty}
 .nav-m .nav .has-sub ul a{min-height:3.3rem;padding:.4rem .9rem;font-size:1.1rem;background:var(--sky);white-space:normal;line-height:1.3}
 @media(max-width:700px){.nav-m .hd-call{display:none}}
 
-/* 첫 화면 */
-.hero{position:relative;display:grid;align-items:center;min-height:min(44rem,calc(100vh - 8rem));overflow:hidden;isolation:isolate;text-align:center}
+/* 첫 화면. 흰 막을 씌우지 않고, 사진 속 유리창 위에 흰 글씨를, 그 아래 흰 벽 위에 단추를 놓는다. 글씨 뒤에는 옅은 남색 그늘만 둔다.
+   --p는 사진 높이. 유리창이 끝나는 곳(사진 위에서 63.7%)이 늘 .hero-t 아래 끝에 오므로 글이 길어져도 글씨가 벽으로 내려가지 않는다 */
+.hero{position:relative;display:flex;flex-direction:column;min-height:min(44rem,calc(100vh - 8rem));overflow:hidden;isolation:isolate;text-align:center;background:#DDE0E2}
+.hero-t{position:relative;flex:1;display:grid;align-items:center;padding:3.4rem 0 1.5rem;color:#fff;text-shadow:0 .05em .35em rgba(1,30,60,.5)}
 .hero picture{position:absolute;inset:0;z-index:-2}
-.hero picture img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 34rem 27rem at 50% 44%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 52%,rgba(255,255,255,.28) 100%),linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18))}
-.hero-in{padding:3.4rem 0 7.4rem}
-.hero-k{font-size:1.4rem;font-weight:900;color:var(--red-t)}
-.hero h1{margin-top:.5rem;font-size:4.1rem;line-height:1.22;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
-.hero h1 em{color:var(--navy);font-size:1.28em;line-height:1.15}
-.hero-p{margin-top:1.3rem;font-size:1.4rem;font-weight:700;line-height:1.6;color:var(--ink)}
+.hero picture img{--p:max(100%/.637,12.6rem/.363,100vw/2.59);position:absolute;left:50%;bottom:calc(var(--p)*-.363);width:auto;max-width:none;height:var(--p);aspect-ratio:3000/1158;transform:translateX(-50%)}
+.hero-t::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 38rem 26rem at 50% 50%,rgba(1,37,70,.24) 0%,rgba(1,37,70,.18) 55%,rgba(1,37,70,0) 100%)}
+.hero-k{font-size:1.4rem;font-weight:900}
+.hero h1{margin-top:.5rem;font-size:4.1rem;line-height:1.22;font-weight:900;letter-spacing:-.04em}
+.hero h1 em{color:inherit;font-size:1.28em;line-height:1.15}
+.hero-p{margin-top:1.3rem;font-size:1.4rem;font-weight:700;line-height:1.6}
 .hero-b{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero .hero-b{justify-content:center}
+.hero .hero-b{justify-content:center;margin-top:1.5rem;padding-bottom:7rem}
 .wave{position:absolute;left:0;width:100%;height:4.6rem;pointer-events:none}
 .wave-btm{bottom:-1px;color:#fff;fill:currentColor}
 .wave-top{bottom:calc(100% - 1px);color:var(--navy);fill:currentColor}
@@ -458,6 +459,7 @@ p,li,dd,figcaption{text-wrap:pretty}
   .svcs{grid-template-columns:repeat(2,1fr)}
   .worry,.hows,.gear,.cost{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:3.3rem}
+  .hero picture img{--p:max(100%/.637,17.6rem/.363,100vw/2.59)}
   .cta-in{gap:2.4rem}
   .cta-num{font-size:7rem}
   .con{grid-template-columns:minmax(0,1fr)}
@@ -497,14 +499,13 @@ p,li,dd,figcaption{text-wrap:pretty}
   .brand-w{width:min(6.3rem,27vw)}
   .hd-in .burger{flex:none;padding:0 min(1rem,3.4vw);font-size:min(1.15rem,5.4vw)}
   .hero{min-height:0}
-  .hero picture img{object-position:50% 30%}
-  .hero::before{background:radial-gradient(ellipse 18.5rem 22rem at 50% 39%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.93) 66%,rgba(255,255,255,.34) 100%)}
-  .hero-in{padding:2.4rem 0 5.6rem}
+  .hero-t{padding:2.4rem 0 .95rem}
+  .hero-t::before{background:rgba(1,37,70,.06)}
   .hero-k{font-size:1.15rem}
   .hero h1{font-size:2.55rem;line-height:1.25}
   .hero-p{font-size:1.2rem}
   .hero-b{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;max-width:24rem}
-  .hero .hero-b{margin-inline:auto}
+  .hero .hero-b{margin:1rem auto 0;padding-bottom:5.6rem}
   .wave{height:2.8rem}
   .btn-l{padding-inline:.6rem;font-size:min(1.25rem,5.3vw)}
   .svcs{gap:.8rem;grid-template-columns:1fr}
@@ -575,6 +576,8 @@ p,li,dd,figcaption{text-wrap:pretty}
   .form legend i,.fld label i{display:block;margin:.15rem 0 0}
   .fld2,.out-b,.cost{grid-template-columns:1fr}
 }
+/* 휴대폰은 세로로 긴 사진을 쓴다 */
+@media(max-width:480px){.hero picture img{--p:max(109%/.637,16rem/.363,100vw/.557);aspect-ratio:860/1544}}
 /* 움직임을 줄이도록 정한 기기 */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc,.case,.fab,.faq summary .i,.clip video{transition:none}}
 .still .chain-a.swing{animation:none}

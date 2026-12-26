@@ -358,12 +358,12 @@ def home():
                 f'<div class="mq-g mq-d" aria-hidden="true">{"".join(case_card(c, dup=True) for c in cs)}</div></div></div>')
     tabs = ['jamsil', 'moss-wall', 'shop-window', 'floor', 'hood-outside', 'room-fire']
     regions = ''.join(f'<div><h3>{a}</h3><p>{" ".join(f"<span>{esc(t)}</span>" for t in names.split())}</p></div>' for a, names in REGIONS.items())
-    body = f'''<section class="hero">
-<picture><source media="(max-width:700px)" srcset="assets/img/site/hero-m.webp"><img src="assets/img/site/hero-1600.webp" srcset="assets/img/site/hero-960.webp 960w, assets/img/site/hero-1600.webp 1600w, assets/img/site/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1441" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
-<div class="wrap hero-in"><p class="hero-k">서울·경기·인천 종합청소업체</p>
+    body = f'''<section class="hero"><div class="hero-t">
+<picture><source media="(max-width:480px)" srcset="assets/img/site/hero-phone.webp"><img src="assets/img/site/hero-wide-1800.webp" srcset="assets/img/site/hero-wide-1800.webp 1800w, assets/img/site/hero-wide-3000.webp 3000w" sizes="max(130vw,1750px)" width="3000" height="1158" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
+<div class="wrap"><p class="hero-k">서울·경기·인천 종합청소업체</p>
 <h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1>
-<p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p>
-<div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div></div>
+<p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p></div></div>
+<div class="wrap hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div>
 {wave("wave-btm")}</section>
 
 <section class="sec" id="services"><div class="wrap">{head("어떤 <em>청소</em>를 찾으세요?", "사진을 누르면 자세한 설명과 현장 사진이 나옵니다.")}
