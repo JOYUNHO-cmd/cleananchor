@@ -59,7 +59,7 @@ python tools/build.py
 | `assets/img/compare` | 손잡이로 밀어 보는 전·후 사진 12쌍 (`-a` 전, `-b` 후) |
 | `assets/video/clip` | 움직이는 사진 33개. GIF보다 선명하고 가벼운 소리 없는 mp4이며, 화면에 보일 때만 재생합니다 |
 | `assets/video/film` | 눌러서 보는 영상 11개. 이 가운데 `window`, `paju`, `yeouido`, `seongnam`, `gym` 다섯 개는 끝에 상담 전화번호가 나오므로, 번호가 바뀌면 영상도 바꿔야 합니다 |
-| `assets/img/brand` | 로고, 앱 아이콘, 주소를 보낼 때 뜨는 그림 `og.jpg`. 이 그림은 `tools/og.html`을 가로 1200, 세로 630 크기로 찍어 만들고, 바탕 사진은 `tools/og-photo.webp`입니다 |
+| `assets/img/brand` | 로고, 앱 아이콘, 주소를 보낼 때 뜨는 그림 `og.jpg`. 이 그림은 `tools/og.html`을 가로 1200, 세로 630 크기로 찍어 만들고, 바탕 사진은 홈 첫 화면과 같은 `hero-wide`입니다 |
 | `assets/img/site` | 홈 첫 화면 사진(`hero-wide` 넓은 화면, `hero-tall` 휴대폰과 세운 태블릿), 대표 사진, 차량 사진 |
 
 홈 첫 화면은 화면 모양에 따라 두 가지로 보입니다. 어느 쪽이든 사진 위에 뿌연 막을 씌우지 않습니다.
