@@ -358,11 +358,11 @@ def home():
     tabs = ['jamsil', 'moss-wall', 'shop-window', 'floor', 'hood-outside', 'room-fire']
     regions = ''.join(f'<div><h3>{a}</h3><p>{" ".join(f"<span>{esc(t)}</span>" for t in names.split())}</p></div>' for a, names in REGIONS.items())
     body = f'''<section class="hero"><div class="hero-t">
-<picture><source media="(max-width:1080px) and (orientation:portrait)" srcset="assets/img/site/hero-tall-900.webp 900w, assets/img/site/hero-tall-1300.webp 1300w, assets/img/site/hero-tall-1700.webp 1700w" sizes="100vw" width="2056" height="1596"><img src="assets/img/site/hero-wide-1800.webp" srcset="assets/img/site/hero-wide-1800.webp 1800w, assets/img/site/hero-wide-3000.webp 3000w" sizes="max(130vw,1750px)" width="3000" height="1158" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
+<picture><source media="(max-width:1080px) and (orientation:portrait)" srcset="assets/img/site/hero-tall-900.webp 900w, assets/img/site/hero-tall-1300.webp 1300w, assets/img/site/hero-tall-1700.webp 1700w" sizes="100vw" width="2056" height="1596"><img src="assets/img/site/hero-wide-1900.webp" srcset="assets/img/site/hero-wide-1900.webp 1900w, assets/img/site/hero-wide-2900.webp 2900w, assets/img/site/hero-wide-4060.webp 4060w" sizes="max(120vw,1750px)" width="2900" height="1251" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
 <div class="wrap"><p class="hero-k">서울·경기·인천 종합청소업체</p>
-<h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1>
-<p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p></div></div>
-<div class="wrap hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div>
+<h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1></div></div>
+<div class="wrap hero-w"><p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br class="n"> 상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p>
+<div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div></div>
 {wave("wave-btm")}</section>
 
 <section class="sec" id="services"><div class="wrap">{head("어떤 <em>청소</em>를 찾으세요?", "사진을 누르면 자세한 설명과 현장 사진이 나옵니다.")}
