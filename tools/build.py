@@ -275,7 +275,6 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
                 f'<li><a href="{r}service-{s["key"]}.html"{" aria-current=page" if active == "service-" + s["key"] else ""}>{esc(s["name"])}</a></li>' for s in SERVICES) + '</ul></li>')
     inner = f'''<a class="skip" href="#main">본문 바로가기</a>
 <div class="bar"><div class="wrap bar-in"><p>서울·경기·인천 종합청소업체</p>
-<div class="bar-size" role="group" aria-label="글자 크기"><span>글자 크기</span><button type="button" data-size="n" aria-pressed="true">보통</button><button type="button" data-size="b" aria-pressed="false">크게</button></div>
 <a class="bar-l" href="{S["youtube"]}" target="_blank" rel="noopener">{ic("youtube")}유튜브</a><a class="bar-l" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카카오톡</a></div></div>
 <header class="hd"><div class="wrap hd-in">
 <a class="brand" href="{r}index.html"><img src="{r}assets/img/brand/logo-192.webp" width="192" height="192" alt=""><img class="brand-w" src="{r}assets/img/brand/wordmark.svg" width="762" height="314" alt="종합청소업체 클린앵커 홈"></a>
@@ -316,11 +315,11 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{S["url"]}{ver("assets/img/brand/og.jpg")}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#01325F"><meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{r}assets/img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}assets/img/brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{r}assets/img/brand/apple-touch-icon.png">
-<script>(function(d){{try{{if(localStorage.caBig==='1')d.classList.add('big');var m=localStorage.caStill;if(m==='1'||(m!=='0'&&matchMedia('(prefers-reduced-motion:reduce)').matches))d.classList.add('still')}}catch(e){{}}if(innerWidth<(d.classList.contains('big')?1260:1090))d.classList.add('nav-m')}})(document.documentElement)</script>
+<script>(function(d){{try{{var m=localStorage.caStill;if(m==='1'||(m!=='0'&&matchMedia('(prefers-reduced-motion:reduce)').matches))d.classList.add('still')}}catch(e){{}}if(innerWidth<1090)d.classList.add('nav-m')}})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="{r}{ver("assets/css/site.css")}">
-<noscript><style>@media(max-width:1089px){{.hd{{position:static}}.hd-in,.nav ul{{flex-wrap:wrap}}.nav .has-sub ul{{display:flex;position:static;transform:none;width:auto;padding:0;border:0;box-shadow:none}}.nav .has-sub ul a{{width:auto}}}}.bar-size,.tabs,[data-motion],.film-play,.form{{display:none!important}}[data-panel][hidden]{{display:block!important}}</style></noscript>
+<noscript><style>@media(max-width:1089px){{.hd{{position:static}}.hd-in,.nav ul{{flex-wrap:wrap}}.nav .has-sub ul{{display:flex;position:static;transform:none;width:auto;padding:0;border:0;box-shadow:none}}.nav .has-sub ul a{{width:auto}}}}.tabs,[data-motion],.film-play,.form{{display:none!important}}[data-panel][hidden]{{display:block!important}}</style></noscript>
 <script src="{r}{ver("assets/js/site.js")}" defer></script>
 <script type="application/ld+json">{json.dumps(graph if len(graph) > 1 else graph[0], ensure_ascii=False)}</script>
 </head>
@@ -359,7 +358,7 @@ def home():
     tabs = ['jamsil', 'moss-wall', 'shop-window', 'floor', 'hood-outside', 'room-fire']
     regions = ''.join(f'<div><h3>{a}</h3><p>{" ".join(f"<span>{esc(t)}</span>" for t in names.split())}</p></div>' for a, names in REGIONS.items())
     body = f'''<section class="hero"><div class="hero-t">
-<picture><source media="(max-width:480px)" srcset="assets/img/site/hero-phone.webp"><img src="assets/img/site/hero-wide-1800.webp" srcset="assets/img/site/hero-wide-1800.webp 1800w, assets/img/site/hero-wide-3000.webp 3000w" sizes="max(130vw,1750px)" width="3000" height="1158" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
+<picture><source media="(max-width:1080px) and (orientation:portrait)" srcset="assets/img/site/hero-tall-900.webp 900w, assets/img/site/hero-tall-1300.webp 1300w, assets/img/site/hero-tall-1700.webp 1700w" sizes="100vw" width="2056" height="1596"><img src="assets/img/site/hero-wide-1800.webp" srcset="assets/img/site/hero-wide-1800.webp 1800w, assets/img/site/hero-wide-3000.webp 3000w" sizes="max(130vw,1750px)" width="3000" height="1158" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
 <div class="wrap"><p class="hero-k">서울·경기·인천 종합청소업체</p>
 <h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1>
 <p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br>상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p></div></div>

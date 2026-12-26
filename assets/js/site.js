@@ -7,20 +7,6 @@
   function save(k, v) { try { localStorage[k] = v; } catch (e) { /* 저장이 막힌 브라우저 */ } }
   function still() { return root.classList.contains('still'); }
 
-  /* 글자 크기 */
-  function paintSize() {
-    var big = root.classList.contains('big');
-    $$('[data-size]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.size === 'b') === big)); });
-  }
-  $$('[data-size]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      root.classList.toggle('big', b.dataset.size === 'b');
-      save('caBig', b.dataset.size === 'b' ? '1' : '0');
-      paintSize(); fitNav();
-    });
-  });
-  paintSize();
-
   /* 메뉴 */
   var nav = $('#nav'), burger = $('.burger'), sub = $('.has-sub button');
   function openNav(on) {
@@ -29,7 +15,7 @@
     $('span', burger).textContent = on ? '닫기' : '메뉴';
   }
   function fitNav() {
-    var narrow = window.innerWidth < (root.classList.contains('big') ? 1260 : 1090);
+    var narrow = window.innerWidth < 1090;
     root.classList.toggle('nav-m', narrow);
     /* 내용 옆에 빈자리가 있을 때만 떠 있는 단추를 보인다 */
     var rem = parseFloat(getComputedStyle(root).fontSize);

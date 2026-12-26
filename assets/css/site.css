@@ -8,12 +8,11 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-/* 기본 글자 18px. '글자 크게'를 누르면 모든 크기가 함께 커진다 */
-html{font-size:calc(112.5% * var(--zoom,1));scroll-behavior:smooth;scroll-padding-top:6.4rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html.big{--zoom:1.17}
-@media(max-width:700px){html{font-size:calc(clamp(106.25%,4.62vw,112.5%) * var(--zoom,1))}}
-@media(min-width:1900px){html{font-size:calc(125% * var(--zoom,1))}}
-@media(min-width:2400px){html{font-size:calc(143.75% * var(--zoom,1))}}
+/* 기본 글자 18px. 다른 크기는 모두 rem이라 여기만 바꾸면 함께 커지고 작아진다 */
+html{font-size:112.5%;scroll-behavior:smooth;scroll-padding-top:6.4rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){html{font-size:clamp(106.25%,4.62vw,112.5%)}}
+@media(min-width:1900px){html{font-size:125%}}
+@media(min-width:2400px){html{font-size:143.75%}}
 body{margin:0;background:#fff;color:var(--body);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:500;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 img,video,svg{display:block;max-width:100%}
 img{height:auto}
@@ -66,11 +65,6 @@ p,li,dd,figcaption{text-wrap:pretty}
 .bar{background:var(--deep);color:#DCEEFA;font-size:.95rem}
 .bar-in{display:flex;align-items:center;gap:1.3rem;min-height:2.8rem}
 .bar p{margin-right:auto}
-.bar-size{display:flex;align-items:center;gap:.4rem}
-.bar-size span{margin-right:.3rem}
-.bar-size button{min-height:2.1rem;padding:.1rem .95rem;border:1.5px solid #7FA6C4;border-radius:2rem;background:none;color:#fff;font-weight:700}
-.bar-size button[data-size=b]{font-size:1.1em}
-.bar-size button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--navy)}
 .bar-l{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;text-decoration:none;color:#fff}
 
 /* 머리 */
@@ -459,7 +453,6 @@ p,li,dd,figcaption{text-wrap:pretty}
   .svcs{grid-template-columns:repeat(2,1fr)}
   .worry,.hows,.gear,.cost{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:3.3rem}
-  .hero picture img{--p:max(100%/.637,17.6rem/.363,100vw/2.59)}
   .cta-in{gap:2.4rem}
   .cta-num{font-size:7rem}
   .con{grid-template-columns:minmax(0,1fr)}
@@ -489,23 +482,16 @@ p,li,dd,figcaption{text-wrap:pretty}
   .h2{font-size:1.72rem}
   .sub{font-size:1.1rem}
   .h2+*:not(.sub),.sub+*{margin-top:1.6rem}
-  .bar p,.bar-l{display:none}
-  .bar-in{justify-content:center;min-height:3.1rem}
-  .bar-size{font-size:1.02rem}
-  .bar-size button{min-height:2.35rem;padding-inline:min(1.3rem,5vw)}
+  .bar{display:none}
   .hd-in{min-height:4.5rem}
   .brand{gap:min(.6rem,2.4vw)}
   .brand img:first-child{width:min(3.5rem,14.5vw);height:auto;aspect-ratio:1}
   .brand-w{width:min(6.3rem,27vw)}
   .hd-in .burger{flex:none;padding:0 min(1rem,3.4vw);font-size:min(1.15rem,5.4vw)}
-  .hero{min-height:0}
-  .hero-t{padding:2.4rem 0 .95rem}
-  .hero-t::before{background:rgba(1,37,70,.06)}
   .hero-k{font-size:1.15rem}
   .hero h1{font-size:2.55rem;line-height:1.25}
   .hero-p{font-size:1.2rem}
   .hero-b{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;max-width:24rem}
-  .hero .hero-b{margin:1rem auto 0;padding-bottom:5.6rem}
   .wave{height:2.8rem}
   .btn-l{padding-inline:.6rem;font-size:min(1.25rem,5.3vw)}
   .svcs{gap:.8rem;grid-template-columns:1fr}
@@ -522,7 +508,6 @@ p,li,dd,figcaption{text-wrap:pretty}
   .strip dl>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.28)}
   .strip dd b{font-size:2.2rem}
   .strip dd.s{font-size:min(1.4rem,6vw);line-height:1.5;white-space:nowrap}
-  .bar-size{white-space:nowrap}
   .tabs{gap:.5rem}
   .tabs button{padding-inline:1rem;font-size:1.05rem}
   .cmp-bar i{width:3.3rem;height:3.3rem;margin:-1.65rem 0 0 -1.65rem}
@@ -576,8 +561,34 @@ p,li,dd,figcaption{text-wrap:pretty}
   .form legend i,.fld label i{display:block;margin:.15rem 0 0}
   .fld2,.out-b,.cost{grid-template-columns:1fr}
 }
-/* 휴대폰은 세로로 긴 사진을 쓴다 */
-@media(max-width:480px){.hero picture img{--p:max(109%/.637,16rem/.363,100vw/.557);aspect-ratio:860/1544}}
+/* 휴대폰과 세운 태블릿의 첫 화면: 하늘 위에 글씨를 놓고, 그 아래에 건물을 통째로 보인다.
+   1줄 지역, 2줄 제목, 3줄 건물, 4줄 설명, 5줄 단추. 사진은 1~3줄에 깔리고 아래 끝이 맞는다.
+   사진(hero-tall, 2056×1596)에서 지붕 꼭대기는 아래에서 1203칸이다. 그 위 하늘은 picture::before가 이어 그리고, 사진 위쪽 끝은 서서히 비쳐 이음매가 없다 */
+@media(max-width:1080px) and (orientation:portrait){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;background:none}
+  .hero-t,.hero-t .wrap{display:contents}
+  .hero-t::before{content:none}
+  .hero::before{content:"";grid-row:3;aspect-ratio:2056/1203}
+  .hero picture{grid-row:1/4;background:#0B4587}
+  .hero picture::before{content:"";position:absolute;inset:auto 0 0;aspect-ratio:2056/2736;background:linear-gradient(to top,#2C74C7 45.2%,#256EC2 49.6%,#2069BD 54.3%,#1B64B7 59.8%,#165DAE 67.1%,#1255A3 76.2%,#0D4D96 85.4%,#0C498E 92.7%,#0B4587)}
+  .hero picture img{left:0;bottom:0;width:100%;height:auto;aspect-ratio:2056/1596;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 13%);mask-image:linear-gradient(transparent,#000 13%)}
+  .hero-k{grid-row:1;padding-top:1.5rem}
+  .hero h1{grid-row:2;padding-bottom:.6rem}
+  .hero-p{grid-row:4;margin-top:.7rem;color:var(--ink);text-shadow:none}
+  .hero .hero-b{grid-row:5;margin:1.2rem auto 0;padding-bottom:.4rem}
+  .hero .wave{grid-row:3/4}
+}
+/* 눕힌 휴대폰과 태블릿: 넓은 화면과 같은 배치에서 글씨와 여백을 줄여 건물이 되도록 많이 보이게 한다 */
+@media(max-width:1080px) and (orientation:landscape){
+  .hero{min-height:0}
+  .hero-t{padding:1.6rem 0 1.1rem}
+  .hero h1{font-size:clamp(2.2rem,11vh,3.3rem)}
+  .hero-p{margin-top:.9rem}
+  .hero br.m{display:none}
+  .hero .hero-b{display:flex;max-width:none;margin:1.1rem auto 0;padding-bottom:4rem}
+  .hero picture img{--p:max(100%/.637,9.4rem/.363,100vw/2.59)}
+}
+@media(max-height:500px) and (orientation:landscape){.bar{display:none}}
 /* 움직임을 줄이도록 정한 기기 */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc,.case,.fab,.faq summary .i,.clip video{transition:none}}
 .still .chain-a.swing{animation:none}
