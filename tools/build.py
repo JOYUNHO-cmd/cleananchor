@@ -313,7 +313,7 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="{S["name"]}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{S["url"]}assets/img/brand/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{S["url"]}{ver("assets/img/brand/og.jpg")}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#01325F"><meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{r}assets/img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}assets/img/brand/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{r}assets/img/brand/apple-touch-icon.png">
 <script>(function(d){{try{{if(localStorage.caBig==='1')d.classList.add('big');var m=localStorage.caStill;if(m==='1'||(m!=='0'&&matchMedia('(prefers-reduced-motion:reduce)').matches))d.classList.add('still')}}catch(e){{}}if(innerWidth<(d.classList.contains('big')?1260:1090))d.classList.add('nav-m')}})(document.documentElement)</script>

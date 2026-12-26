@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>주소를 보낼 때 뜨는 그림</title>
+<!-- 이 쪽을 가로 1200, 세로 630 크기로 찍어 assets/img/brand/og.jpg로 저장한다. 사진은 홈 첫 화면과 같은 것을 쓴다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=block">
+<style>
+*{margin:0;box-sizing:border-box}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#01325F;color:#fff;font-family:"Noto Sans KR",sans-serif;font-weight:900;white-space:nowrap}
+.photo{position:absolute;top:0;left:-262px;height:630px}
+/* 글씨 뒤에만 옅은 남색 그늘을 둔다. 401px은 사진 속 유리창이 끝나는 높이(63.7%) */
+.shade{position:absolute;top:0;left:0;width:1200px;height:401px;background:radial-gradient(ellipse 480px 300px at 649px 215px,rgba(1,37,70,.26) 0%,rgba(1,37,70,.2) 55%,rgba(1,37,70,0) 100%)}
+.logo{position:absolute;left:32px;top:146px;width:322px;height:322px;filter:drop-shadow(0 8px 16px rgba(1,30,60,.4))}
+/* 글씨와 전화번호는 384~914px 안에 둔다. 그림을 가운데만 정사각형(285~915px)으로 잘라 보여 주는 곳에서도 잘리지 않는다 */
+.t{position:absolute;left:384px;top:0;width:530px;height:401px;text-shadow:0 2px 14px rgba(1,30,60,.55)}
+.t p,.t b{position:absolute;left:0;line-height:1}
+.k{top:74px;font-size:44px;letter-spacing:-.03em}
+.t b{top:132px;left:-5px;font-size:155px;letter-spacing:-.05em}
+.s{top:317px;font-size:55px;letter-spacing:-.03em}
+.tel{position:absolute;left:384px;top:425px;width:530px;height:112px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:28px;background:#01325F;font-size:57px;letter-spacing:-.02em;line-height:1}
+.tel svg{flex:none;width:47px;height:47px;fill:#fff}
+.wave{position:absolute;left:0;bottom:0;width:1200px;height:74px}
+</style>
+</head>
+<body>
+<img class="photo" src="../assets/img/site/hero-wide-3000.webp" alt="">
+<div class="shade"></div>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#74B2DE" d="M0 34c120-34 240-34 360 0s240 34 360 0 240-34 360 0 240 34 360 0v56H0z"/><path fill="#01325F" d="M0 52c120 24 240 24 360 0s240-24 360 0 240 24 360 0 240-24 360 0v38H0z"/></svg>
+<img class="logo" src="../assets/img/brand/logo-512.webp" alt="">
+<div class="t"><p class="k">서울·경기·인천 종합청소업체</p><b>클린앵커</b><p class="s">흔들림 없는 청소의 기준</p></div>
+<div class="tel"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>010-8137-1102</div>
+</body>
+</html>
