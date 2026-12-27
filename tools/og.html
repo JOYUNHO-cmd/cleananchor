@@ -4,29 +4,65 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>주소를 보낼 때 뜨는 그림</title>
-<!-- 이 쪽을 가로 1200, 세로 630 크기로 찍어 assets/img/brand/og.jpg로 저장한다. 사진은 홈 첫 화면과 같은 것을 쓴다 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&display=block">
+<!-- 이 쪽을 가로 1200, 세로 630 크기로 찍어 assets/img/brand/og.jpg로 저장한다.
+     카카오톡은 위아래를 15px씩 잘라 2:1로 보여 주고, 가운데만 정사각형(285~915px)으로 잘라 보여 주는 곳도 있다.
+     그래서 글씨는 위에서 15~615px 안에, 회사 이름과 전화번호는 왼쪽에서 285~915px 안에 둔다.
+     사진 조각(og-*.webp)은 저장소에 올리지 않고 만든 컴퓨터에만 둔다.
+     물줄기는 그려 넣은 것이다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@700;900&display=block">
 <style>
 *{margin:0;box-sizing:border-box}
-body{position:relative;width:1200px;height:630px;overflow:hidden;background:#DDE0E2;color:#fff;font-family:"Noto Sans KR",sans-serif;font-weight:900;white-space:nowrap}
-/* 사진(2900×1251)을 높이 788px로 놓으면 지붕선은 위에서 47~75px, 유리창은 196~474px, 그 아래는 흰 벽이다.
-   카카오톡은 위아래를 15px씩 잘라 2:1로 보여 주므로 지붕선과 전화번호가 그 안에 들게 한다 */
-.photo{position:absolute;top:-8px;left:-313px;height:788px}
-.logo{position:absolute;left:150px;top:224px;width:220px;height:220px;filter:drop-shadow(0 6px 14px rgba(1,30,60,.45))}
-/* 글씨와 전화번호는 384~914px 안에 둔다. 그림을 가운데만 정사각형(285~915px)으로 잘라 보여 주는 곳에서도 잘리지 않는다 */
-.t{position:absolute;left:384px;top:0;width:530px;text-shadow:0 2px 14px rgba(1,30,60,.55)}
-.t p,.t b{position:absolute;left:0;line-height:1}
-.k{top:96px;font-size:44px;letter-spacing:-.03em;color:#01325F;text-shadow:none}
-.t b{top:209px;left:-5px;font-size:155px;letter-spacing:-.05em}
-.s{top:394px;font-size:55px;letter-spacing:-.03em}
-.tel{position:absolute;left:384px;top:491px;width:530px;height:106px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:28px;background:#01325F;font-size:57px;letter-spacing:-.02em;line-height:1}
-.tel svg{flex:none;width:47px;height:47px;fill:#fff}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#fff;color:#fff;font-family:"Noto Sans KR",sans-serif;font-weight:900;line-height:1;white-space:nowrap}
+body>*,.p>*{position:absolute}
+/* 사진 네 칸. 칸 사이에 비워 둔 10px이 흰 사선으로 보인다 */
+.p,.p i,.shade{inset:0}
+.sky img{left:0px;top:0px;width:666px;height:434px}
+.lift img{left:588px;top:0px;width:612px;height:396px}
+.carpet img{left:0px;top:330px;width:612px;height:300px}
+.glass img{left:567px;top:344px;width:633px;height:286px}
+.rope img{left:0px;top:0px;width:340px;height:434px}
+.water img{left:300px;top:150px;width:220px;height:250px}
+.sky,.rope{clip-path:polygon(0 0,664px 0,592px 300px,400px 323px,0 430px)}
+.lift{clip-path:polygon(674px 0,1200px 0,1200px 338px,592px 392px)}
+.lift i{background:radial-gradient(260px 70px at 1040px 54px,rgba(1,38,90,.8) 35%,rgba(1,38,90,0))}
+.carpet{clip-path:polygon(0 440px,400px 333px,605px 400px,550px 630px,0 630px)}
+.carpet i{background:radial-gradient(260px 72px at 140px 584px,rgba(1,38,90,.86) 38%,rgba(1,38,90,0)),linear-gradient(0deg,rgba(1,38,90,.7),rgba(1,38,90,0) 12%)}
+.glass{clip-path:polygon(400px 412px,1200px 348px,1200px 630px,560px 630px,615px 400px);background:#01305F}
+.glass img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.glass i{background:radial-gradient(222px 70px at 1084px 582px,rgba(1,38,90,.88) 38%,rgba(1,38,90,0)),linear-gradient(0deg,rgba(1,38,90,.7),rgba(1,38,90,0) 12%)}
+/* 가운데 남색 바탕. 그 앞에 작업자와 물줄기를 놓는다 */
+.shade{background:radial-gradient(376px 206px at 660px 308px,rgba(1,36,84,.98) 46%,rgba(1,36,84,.78) 66%,rgba(1,36,84,0))}
+/* 종목 이름 */
+.lab,.kind{transform:skewX(-9deg);text-shadow:0 0 3px #01264C,0 2px 6px rgba(1,30,62,.95),0 0 18px rgba(1,30,62,.9)}
+.lab{font-size:50px;letter-spacing:-.035em}
+.lab:before{content:"";position:absolute;left:-19px;top:3px;width:8px;height:48px;background:#38B6FF}
+.lab.r:before{left:auto;right:-19px}
+/* 회사 이름과 전화번호. 그림자는 물안개 뒤에, 글자는 앞에 둔다 */
+.kind{left:430px;top:152px;font-size:47px;letter-spacing:.02em}
+.name{left:404px;top:216px;font:400 150px/1 "Black Han Sans","Noto Sans KR",sans-serif;letter-spacing:-.01em;transform:skewX(-9deg);filter:drop-shadow(0 0 1.6px rgba(0,30,72,.9))}
+.name.s{filter:drop-shadow(0 3px 0 rgba(0,20,48,.9)) drop-shadow(0 8px 14px rgba(0,16,40,.75))}
+.name span{background:linear-gradient(#fff 30%,#D5ECFF 78%,#A9D8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name span+span{background-image:linear-gradient(#9BE1FF 18%,#2FB4FF 82%)}
+.tel{left:415px;top:366px;width:474px;height:76px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:10px;background:#fff;color:#01325F;font-size:54px;letter-spacing:-.02em;transform:skewX(-9deg);box-shadow:0 6px 18px rgba(0,16,40,.5)}
+.tel>*{transform:skewX(9deg)}
+.tel svg{flex:none;width:43px;height:43px;fill:#0A7BD0}
 </style>
 </head>
 <body>
-<img class="photo" src="../assets/img/site/hero-wide-2900.webp" alt="">
-<img class="logo" src="../assets/img/brand/logo-512.webp" alt="">
-<div class="t"><p class="k">서울·경기·인천 종합청소업체</p><b>클린앵커</b><p class="s">흔들림 없는 청소의 기준</p></div>
-<div class="tel"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>010-8137-1102</div>
+<div class="p sky"><img src="og-sky.webp" alt=""></div>
+<div class="p lift"><img src="og-lift.webp" alt=""><i></i></div>
+<div class="p carpet"><img src="og-carpet.webp" alt=""><i></i></div>
+<div class="p glass"><img src="og-glass.webp" alt=""><i></i></div>
+<div class="shade"></div>
+<div class="p rope"><img src="og-rope.webp" alt=""></div>
+<div class="name s" aria-hidden="true"><span>클린</span><span>앵커</span></div>
+<div class="p water"><img src="og-water.webp" alt=""></div>
+<div class="lab" style="left:322px;top:30px">외벽 청소</div>
+<div class="lab r" style="right:33px;top:32px;font-size:45px">상업시설 청소</div>
+<div class="lab" style="left:42px;top:545px">카페트 청소</div>
+<div class="lab r" style="right:42px;top:545px">유리창 청소</div>
+<div class="kind">종합청소업체</div>
+<div class="name"><span>클린</span><span>앵커</span></div>
+<div class="tel"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>010-8137-1102</span></div>
 </body>
 </html>

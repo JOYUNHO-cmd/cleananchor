@@ -7,3 +7,5 @@
 Thumbs.db
 desktop.ini
 __pycache__/
+# 주소를 보낼 때 뜨는 그림을 찍을 때만 쓰는 사진 조각. 만든 컴퓨터에만 둔다
+tools/og-*.webp
