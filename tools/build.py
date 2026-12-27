@@ -104,6 +104,8 @@ ICONS = {
     'msg': '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8M8 12h5"/>',
     'kakao': '<path d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.27 4.66 6.67l-.95 3.5c-.08.31.27.56.54.38l4.16-2.76c.52.06 1.05.1 1.59.1 5.52 0 10-3.54 10-7.89S17.52 3 12 3z" fill="currentColor" stroke="none"/>',
     'youtube': '<path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.1 12c0 1.6.1 3.2.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8zM9.8 15.3V8.7l5.7 3.3z" fill="currentColor" stroke="none"/>',
+    'insta': '<rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17" cy="7" r="1.35" fill="currentColor" stroke="none"/>',
+    'blog': '<path fill-rule="evenodd" d="M6.4 2.4h11.2A4.4 4.4 0 0 1 22 6.8v7.6a4.4 4.4 0 0 1-4.4 4.4h-2.7L12 22l-2.9-3.2H6.4A4.4 4.4 0 0 1 2 14.4V6.8a4.4 4.4 0 0 1 4.4-4.4zM8.1 5.4v10h2.4V15a3.5 3.5 0 1 0 0-6V5.4zM12.3 10.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z" fill="currentColor" stroke="none"/>',
     'mail': '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
     'menu': '<path d="M3 6h18M3 12h18M3 18h18"/>',
     'close': '<path d="M5 5l14 14M19 5L5 19"/>',
@@ -126,6 +128,13 @@ def ic(n):
 
 
 CK, PL = ic('check'), ic('plus')
+
+# 회사 채널. 맨 위 띠, 좁은 화면 메뉴, 맨 아래에 이 차례로 놓는다. 휴대폰은 카카오톡이 맨 아래 띠에 늘 있어서 위쪽에서는 뺀다
+CHAN = [('youtube', '유튜브'), ('insta', '인스타그램'), ('blog', '블로그'), ('kakao', '카카오톡')]
+
+
+def chan(k, t, c=''):
+    return f'<a class="{c}ch ch-{k}" href="{S[k]}" target="_blank" rel="noopener">{ic(k)}{t}</a>'
 
 
 def sprite(body):
@@ -275,10 +284,10 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
                 f'<li><a href="{r}service-{s["key"]}.html"{" aria-current=page" if active == "service-" + s["key"] else ""}>{esc(s["name"])}</a></li>' for s in SERVICES) + '</ul></li>')
     inner = f'''<a class="skip" href="#main">본문 바로가기</a>
 <div class="bar"><div class="wrap bar-in"><p>서울·경기·인천 종합청소업체</p>
-<a class="bar-l" href="{S["youtube"]}" target="_blank" rel="noopener">{ic("youtube")}유튜브</a><a class="bar-l" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카카오톡</a></div></div>
+{"".join(chan(k, t, "bar-l ") for k, t in CHAN)}</div></div>
 <header class="hd"><div class="wrap hd-in">
 <a class="brand" href="{r}index.html"><img src="{r}assets/img/brand/logo-192.webp" width="192" height="192" alt=""><img class="brand-w" src="{r}assets/img/brand/wordmark.svg" width="762" height="314" alt="종합청소업체 클린앵커 홈"></a>
-<nav class="nav" id="nav" aria-label="주 메뉴"><ul>{"".join(li)}</ul></nav>
+<nav class="nav" id="nav" aria-label="주 메뉴"><ul>{"".join(li)}</ul><div class="nav-s">{"".join(chan(k, t) for k, t in CHAN[:3])}</div></nav>
 <a class="hd-call" href="{TEL}">{ic("phone")}<span>{S["tel"]}</span></a>
 <button type="button" class="burger" aria-expanded="false" aria-controls="nav">{ic("menu")}<span>메뉴</span></button>
 </div></header>
@@ -289,9 +298,10 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
 <div class="ft-a"><img src="{r}assets/img/brand/wordmark-white.svg" width="762" height="314" alt="종합청소업체 클린앵커" loading="lazy">
 <p>대표번호 <a href="{TEL2}">{S["tel2"]}</a><br>휴대전화 <a href="{TEL}">{S["tel"]}</a><br>이메일 <a href="mailto:{S["email"]}">{S["email"]}</a></p></div>
 <nav class="ft-n" aria-label="아래쪽 메뉴"><ul>{"".join(f'<li><a href="{r}service-{s["key"]}.html">{esc(s["name"])}</a></li>' for s in SERVICES)}</ul>
-<ul><li><a href="{r}about.html">회사 소개</a></li><li><a href="{r}cases.html">현장 사례</a></li><li><a href="{r}contact.html">견적 문의</a></li><li><a href="{S["kakao"]}" target="_blank" rel="noopener">카카오톡 채널</a></li><li><a href="{S["youtube"]}" target="_blank" rel="noopener">유튜브</a></li></ul></nav>
+<ul><li><a href="{r}about.html">회사 소개</a></li><li><a href="{r}cases.html">현장 사례</a></li><li><a href="{r}contact.html">견적 문의</a></li></ul>
+<ul class="ft-s">{"".join(f"<li>{chan(k, t)}</li>" for k, t in CHAN)}</ul></nav>
 <p class="ft-i">상호 {S["bizname"]} <i></i> 대표 {S["ceo"]} <i></i> 사업자등록번호 {S["biz"]}<br>주소 {S["addr"]} ({S["addr2"]})</p>
-<p class="ft-c">© {S["name"]}. 작업 사진과 영상은 모두 클린앵커가 일한 현장에서 찍었습니다.</p>
+<p class="ft-c">© {S["name"]}. 현장 사례의 사진과 영상은 모두 클린앵커가 일한 현장에서 찍었습니다.</p>
 </div></footer>
 <nav class="dock" aria-label="바로 문의"><a class="dock-t" href="{TEL}" aria-label="전화하기">{ic("phone")}전화</a><a class="dock-s" href="{SMS}" aria-label="문자 보내기">{ic("msg")}문자</a><a class="dock-k" href="{S["kakao"]}" target="_blank" rel="noopener" aria-label="카카오톡 상담">{ic("kakao")}카톡</a></nav>
 <div class="fab"><a class="fab-t" href="{TEL}" aria-label="전화하기 {S["tel"]}">{ic("phone")}전화</a><a class="fab-k" href="{S["kakao"]}" target="_blank" rel="noopener">{ic("kakao")}카톡</a><a class="fab-u" href="#top">{ic("up")}맨 위로</a></div>'''
@@ -299,7 +309,7 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
               'description': '서울·경기·인천 종합청소업체. 외벽, 유리창, 카페트, 준공, 상업시설, 냄새제거, 특수청소.', 'url': S['url'],
               'telephone': '+82-' + S['tel'][1:], 'email': S['email'], 'image': S['url'] + 'assets/img/brand/og.jpg', 'logo': S['url'] + 'assets/img/brand/icon-512.png',
               'address': {'@type': 'PostalAddress', 'streetAddress': '동축로 70, B동 4층 B-A-04-43호', 'addressLocality': '고양시 덕양구', 'addressRegion': '경기도', 'addressCountry': 'KR'},
-              'areaServed': ['서울특별시', '경기도', '인천광역시'], 'sameAs': [S['youtube'], S['kakao']]}]
+              'areaServed': ['서울특별시', '경기도', '인천광역시'], 'sameAs': [S[k] for k, _ in CHAN]}]
     graph += ld or []
     bs = f'\n<base href="{base}">' if base else ''
     write(path, f'''<!DOCTYPE html>
@@ -344,6 +354,29 @@ def faq_ld(items):
 
 
 # ───────── 홈
+# 첫 화면 가운데에 크게 놓는 회사 이름. 글꼴(Black Han Sans, OFL)의 윤곽이라 글꼴을 따로 받지 않는다
+NAME = ('M85.8 35.7L85.8 39.8L112.5 39.8L114 1.6L12 1.6L12 16.5L85.8 16.5L85.8 20.8L12 20.8L12 35.7L85.8 35.7zM9 42.8L9 57.3L117 57.3L117 42.8L9 42.8zM114 95L114 61L12 61L12 75.9L85.8 75.9L85.8 80.1L12 80.1L12 114L115.5 114L115.5 99.1L40 99.1L40 95L114 95zM238.8 0L210.6 0L210.6 79.8L238.8 79.8L238.8 0zM133.5 26.4L133.5 71.2L200.4 71.2L200.4 51.6L161.7 51.6L161.7 46L197.4 46L197.4 1.2L133.5 1.2L133.5 20.8L169.2 20.8L169.2 26.4L133.5 26.4zM164.7 76.8L136.5 76.8L136.5 114L238.8 114L238.8 91.5L164.7 91.5L164.7 76.8z',
+        'M306.6 38.2Q306.6 49.8 299.6 56.8Q292.5 63.8 280.9 63.8Q269.4 63.8 262.3 56.8Q255.3 49.8 255.3 38.2L255.3 25.5Q255.3 13.9 262.3 7Q269.4 0 280.9 0Q292.5 0 299.6 7Q306.6 13.9 306.6 25.5L306.6 38.2zM341.1 0L366.3 0L366.3 63.8L341.1 63.8L341.1 42.8L336.6 42.8L336.6 63.8L311.4 63.8L311.4 0L336.6 0L336.6 20.2L341.1 20.2L341.1 0zM278.1 38.4Q278.1 39.6 278.9 40.4Q279.8 41.2 280.9 41.2Q282.1 41.2 283 40.4Q283.8 39.6 283.8 38.4L283.8 25.3Q283.8 24.1 283 23.3Q282.1 22.5 280.9 22.5Q279.8 22.5 278.9 23.3Q278.1 24.1 278.1 25.3L278.1 38.4zM342.8 67.8Q352.9 67.8 359.6 74.3Q366.3 80.8 366.3 90.9Q366.3 101 359.6 107.5Q352.9 114 342.8 114L287.8 114Q277.6 114 271 107.5Q264.3 101 264.3 90.9Q264.3 80.8 271 74.3Q277.6 67.8 287.8 67.8L342.8 67.8zM335.2 93.8Q336.4 93.8 337.3 92.9Q338.1 92.1 338.1 90.9Q338.1 89.7 337.3 88.9Q336.4 88 335.2 88L295.3 88Q294.1 88 293.3 88.9Q292.5 89.7 292.5 90.9Q292.5 92.1 293.3 92.9Q294.1 93.8 295.3 93.8L335.2 93.8zM487.8 0L487.8 114L459.6 114L459.6 65.8L443.8 65.8L443.8 53.1Q439.9 70.6 431.6 83.3Q423.1 96 411.1 102.8Q399 109.5 384.3 109.5L381.3 87Q389.4 87 397.9 81.3Q406.3 75.6 411.9 63L384.3 63L384.3 40.5L417.6 40.5Q418.6 33.3 418.6 23.7L382.8 23.7L382.8 1.2L446.8 1.2L446.8 23.7Q446.8 34 445.5 43.4L459.6 43.4L459.6 0L487.8 0z')
+
+
+def hero():
+    def im(n, ws, h, sizes):
+        return (f'<img src="assets/img/site/hero-{n}-{ws[0]}.webp" srcset="' + ', '.join(f'assets/img/site/hero-{n}-{w}.webp {w}w' for w in ws)
+                + f'" sizes="(max-width:1080px) and (orientation:portrait) {sizes[0]}, {sizes[1]}" width="{ws[0]}" height="{h}" alt="">')
+    pan = lambda c, k, t, img: f'<a class="hp hp-{c}" href="service-{k}.html">{img}<b>{t}</b></a>'
+    return f'''<section class="hero"><div class="hs">
+<div class="hs-t"><h1><span>서울·경기·인천 종합청소업체</span> <span class="vh">{S["name"]}</span><svg viewBox="-14 -4 510 124" aria-hidden="true"><defs><linearGradient id="hn1" x1="0" y1="0" x2="0" y2="1"><stop offset=".24" stop-color="#fff"/><stop offset=".87" stop-color="#D5ECFF"/><stop offset="1" stop-color="#BFE1FF"/></linearGradient><linearGradient id="hn2" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#9BE1FF"/><stop offset=".92" stop-color="#2FB4FF"/></linearGradient></defs><g transform="skewX(-9)"><path fill="url(#hn1)" d="{NAME[0]}"/><path fill="url(#hn2)" d="{NAME[1]}"/></g></svg></h1>
+<a class="hs-n" href="{TEL}" aria-label="전화하기 {S["tel"]}">{ic("phone")}<b>{S["tel"]}</b></a></div>
+{pan("w", "wall", "외벽 청소", im("sky", (1600, 800), 800, ("60vw", "52vw")))}
+{pan("l", "commercial", "상업시설 청소", im("lift", (1680, 1200, 900), 1288, ("100vw", "54vw")))}
+{pan("c", "carpet", "카페트 청소", im("carpet", (1500, 1100, 800), 1146, ("94vw", "50vw")))}
+{pan("g", "window", "유리창 청소", im("glass", (1990, 1400, 1000), 1057, ("118vw", "56vw")))}
+<i class="hs-m"></i><span class="hs-r">{im("rope", (980, 500), 1600, ("42vw", "28vw"))}</span><picture class="hs-w"><source media="(max-width:1080px) and (orientation:portrait)" srcset="assets/img/site/hero-water-s.webp" width="300" height="375"><img src="assets/img/site/hero-water.webp" width="550" height="625" alt=""></picture></div>
+<div class="wrap hero-w"><p class="hero-s">흔들림 없는 청소의 기준</p>
+<p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br> 상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p>
+<div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div></div></section>'''
+
+
 def home():
     cards = ''.join(
         f'<a class="svc" href="service-{s["key"]}.html">{clip(s["card"], cap=False, label=s["name"])}<strong>{esc(s["name"])}</strong><span>{esc(s["one"])}</span><em>자세히 보기 {ic("arrow")}</em></a>'
@@ -357,13 +390,7 @@ def home():
                 f'<div class="mq-g mq-d" aria-hidden="true">{"".join(case_card(c, dup=True) for c in cs)}</div></div></div>')
     tabs = ['jamsil', 'moss-wall', 'shop-window', 'floor', 'hood-outside', 'room-fire']
     regions = ''.join(f'<div><h3>{a}</h3><p>{" ".join(f"<span>{esc(t)}</span>" for t in names.split())}</p></div>' for a, names in REGIONS.items())
-    body = f'''<section class="hero"><div class="hero-t">
-<picture><source media="(max-width:1080px) and (orientation:portrait)" srcset="assets/img/site/hero-tall-900.webp 900w, assets/img/site/hero-tall-1300.webp 1300w, assets/img/site/hero-tall-1700.webp 1700w" sizes="100vw" width="2056" height="1596"><img src="assets/img/site/hero-wide-1900.webp" srcset="assets/img/site/hero-wide-1900.webp 1900w, assets/img/site/hero-wide-2900.webp 2900w, assets/img/site/hero-wide-4060.webp 4060w" sizes="max(120vw,1750px)" width="2900" height="1251" alt="외벽과 유리창 청소를 마친 건물" fetchpriority="high"></picture>
-<div class="wrap"><p class="hero-k">서울·경기·인천 종합청소업체</p>
-<h1>흔들림 없는<br class="m"> 청소의 기준,<br><em>클린앵커</em></h1></div></div>
-<div class="wrap hero-w"><p class="hero-p">외벽과 유리창, 식당 후드는 물론<br class="m"> 화재·침수 현장도 맡습니다.<br class="n"> 상담부터 마감 검수까지<br class="m"> 대표가 직접 챙깁니다.</p>
-<div class="hero-b"><a class="btn btn-navy btn-l" href="{TEL}">{ic("phone")}<span>전화하기 <b>{S["tel"]}</b></span></a><a class="btn btn-line btn-l" href="contact.html">무료 견적 문의 {ic("arrow")}</a></div></div>
-{wave("wave-btm")}</section>
+    body = f'''{hero()}
 
 <section class="sec" id="services"><div class="wrap">{head("어떤 <em>청소</em>를 찾으세요?", "사진을 누르면 자세한 설명과 현장 사진이 나옵니다.")}
 <div class="svcs">{cards}<div class="svc svc-q"><strong>무슨 청소인지<br>잘 모르시겠어요?</strong><span>보이는 대로 말씀해 주시면 알맞은 청소를 알려 드립니다.</span><a class="btn btn-white" href="{TEL}">{ic("phone")}전화로 물어보기</a></div></div>

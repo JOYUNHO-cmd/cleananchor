@@ -10,6 +10,7 @@ SITE = dict(
     name='클린앵커', full='종합청소업체 클린앵커', ceo='박규태',
     tel='010-8137-1102', tel2='1533-9504', email='cleananchor@naver.com',
     kakao='https://pf.kakao.com/_HWxfWn', youtube='https://www.youtube.com/@cleananchor',
+    insta='https://www.instagram.com/clean_youngman_/', blog='https://blog.naver.com/cleananchor',
     biz='567-12-02936', bizname='청소업체 클린앵커',
     addr='경기도 고양시 덕양구 동축로 70, B동 4층 B-A-04-43호', addr2='동산동, 현대프리미어캠퍼스',
 )

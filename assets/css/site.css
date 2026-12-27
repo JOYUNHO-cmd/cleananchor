@@ -64,8 +64,13 @@ p,li,dd,figcaption{text-wrap:pretty}
 /* 맨 위 띠 */
 .bar{background:var(--deep);color:#DCEEFA;font-size:.95rem}
 .bar-in{display:flex;align-items:center;gap:1.3rem;min-height:2.8rem}
-.bar p{margin-right:auto}
+.bar p{margin-right:auto;white-space:nowrap}
+@media(max-width:760px){.bar-in{gap:1rem}}
 .bar-l{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;text-decoration:none;color:#fff}
+/* 회사 채널 그림. PC에서는 글자와 같은 흰색이고, 휴대폰과 좁은 화면 메뉴에서는 앱 그림처럼 색을 넣는다 */
+.ch-youtube{--c:#F00}.ch-insta{--c:linear-gradient(45deg,#FFC24A,#F4512C 28%,#D92D7A 58%,#8A3AB9 82%,#4C5FD7)}.ch-blog{--c:#03B753}.ch-kakao{--c:var(--kakao)}
+.nav-s .i{width:1.5em;height:1.5em;padding:.17em;border-radius:.34em;background:var(--c);color:#fff}
+@media(max-width:700px){.bar .i,.ft-s .i{width:1.5em;height:1.5em;padding:.17em;border-radius:.34em;background:var(--c);color:#fff}.ch-kakao .i[class]{color:#191600}}
 
 /* 머리 */
 .hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
@@ -81,7 +86,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 .nav .has-sub ul a{display:flex;width:100%;border-radius:.7rem}
 .nav .has-sub ul a[aria-current]{background:var(--sky2);color:var(--navy)}
 .hd-call{display:inline-flex;align-items:center;gap:.5rem;flex:none;min-height:3.3rem;padding:0 1.3rem;border-radius:3rem;background:var(--navy);color:#fff;font-size:1.25rem;font-weight:900;text-decoration:none;white-space:nowrap}
-.burger{display:none}
+.burger,.nav-s{display:none}
 @media(hover:hover){
   html:not(.nav-m) .has-sub:hover ul{display:block}
   .nav .has-sub ul a:hover{background:var(--sky)}
@@ -100,30 +105,73 @@ p,li,dd,figcaption{text-wrap:pretty}
 .nav-m .nav>ul>li>a[aria-current]{color:var(--blue-t)}
 .nav-m .has-sub button{pointer-events:none}
 .nav-m .has-sub button .i{display:none}
-.nav-m .nav .has-sub ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.4rem,1fr));gap:.5rem;position:static;transform:none;width:auto;padding:0 0 1rem;border:0;box-shadow:none}
+.nav-m .nav .has-sub ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.6rem,1fr));gap:.5rem;position:static;transform:none;width:auto;padding:0 0 1rem;border:0;box-shadow:none}
+.nav-m .nav .has-sub ul{align-items:stretch}
+.nav-m .nav .has-sub ul li{display:flex}
 .nav-m .nav .has-sub ul a{min-height:3.3rem;padding:.4rem .9rem;font-size:1.1rem;background:var(--sky);white-space:normal;line-height:1.3}
+.nav-m .nav-s{display:flex;gap:.5rem;max-width:32rem;padding-top:1rem}
+.nav-m .nav .nav-s a{flex:1 1 auto;width:auto;justify-content:center;gap:.45rem;min-height:3.1rem;padding:0 .3rem;border-radius:.7rem;background:var(--sky);font-size:min(1.05rem,4.7vw)}
 @media(max-width:700px){.nav-m .hd-call{display:none}}
 
-/* 첫 화면. 막을 씌우지 않고 건물을 지붕부터 보인다. 제목은 파란 유리창 위에, 설명과 단추는 그 아래 흰 벽 위에 놓는다.
-   사진(hero-wide)은 2900×1251칸이고, 유리창은 위에서 309칸부터 765칸까지, 벽은 1040칸까지다. 유리창이 끝나는 곳이 늘 .hero-t 아래 끝에 온다.
-   --t는 거기까지의 높이, --p는 사진 높이. 창이 낮으면 하늘과 지붕부터 가려지고, 글씨와 단추는 첫 화면에 그대로 남는다 */
-.hero{--t:clamp(16rem,min(100vh - 17.2rem,84vh - 10.4rem),max(35rem,26vw));--p:max(var(--t)/.6115,41rem,100vw/2.318);position:relative;overflow:hidden;isolation:isolate;text-align:center;background:#DDE0E2}
-.hero-t{position:relative;display:grid;align-items:end;height:var(--t);color:#fff;text-shadow:0 .05em .35em rgba(1,30,60,.5)}
-.hero-t .wrap{display:grid;align-content:center;height:min(100%,var(--p)*.364)}
-.hero picture{position:absolute;inset:0;z-index:-2}
-.hero picture img{position:absolute;left:50%;top:calc(var(--t) - var(--p)*.6115);width:auto;max-width:none;height:var(--p);aspect-ratio:2900/1251;transform:translateX(-50%)}
-.hero-w{min-height:calc(var(--p)*.262 + 4.6rem);padding-top:max(.7rem,(var(--p)*.2238 - 7.2rem)/2)}
-.hero-k{font-size:1.4rem;font-weight:900}
-.hero h1{margin-top:.5rem;font-size:4.1rem;line-height:1.22;font-weight:900;letter-spacing:-.04em}
-.hero h1 em{color:inherit;font-size:1.28em;line-height:1.15}
-.hero-p{font-size:1.2rem;font-weight:700;line-height:1.6;color:var(--ink)}
-.hero br.n{display:none}
-@media(min-width:1900px){.hero-p{font-size:1.3rem}}
-@media(min-width:1081px) and (max-height:600px){.hero{--t:clamp(13.2rem,100vh - 17.2rem,35rem)}.hero h1{font-size:3.3rem}}
+/* 첫 화면. 사진 네 칸(외벽, 상업시설, 카페트, 유리창)을 흰 사선으로 나누고, 가운데에 회사 이름과 전화번호를 크게 놓는다. 칸을 누르면 그 청소로 간다.
+   --H는 그림 높이, --h는 맨 위 띠와 머리(휴대폰은 맨 아래 띠까지) 높이, --b는 그림 아래 설명 줄의 높이.
+   그림을 첫 화면에 꼭 맞춘다. 설명 줄까지 들어갈 만큼 높은 창이면 함께 보이고, 아니면 그림만 가득 보여 무엇도 반쯤 잘리지 않는다.
+   --u는 그림 높이를 630칸으로 나눈 한 칸. 흰 사선, 작업자, 물줄기, 글자가 모두 이 칸을 따라 함께 커지고 작아진다 */
+.hero{--vh:100vh;--h:8.1rem;--b:7.7rem;--a:calc(var(--vh) - var(--h) - var(--b));--H:clamp(20rem,var(--a) + clamp(0px,(34vw - var(--a))*999,var(--b)),52.6vw);--u:calc(var(--H)/630)}
+@supports(height:1svh){.hero{--vh:100svh}}
+.hs{--w:clamp(var(--u)*300,27.5vw,var(--u)*500);position:relative;isolation:isolate;overflow:hidden;height:var(--H);background:#fff;color:#fff}
+.hp,.hs-r,.hs-m{position:absolute;inset:0}
+.hs-r,.hs-m,.hs-w{pointer-events:none}
+.hp img,.hs-r img,.hs-w{position:absolute;max-width:none}
+.hp{text-decoration:none}
+.hp-w,.hs-r{clip-path:polygon(0 0,calc(50% + var(--u)*14) 0,calc(50% - var(--u)*58) calc(var(--u)*300),calc(50% - var(--u)*250) calc(var(--u)*323),0 calc(var(--u)*430))}
+.hp-l{clip-path:polygon(calc(50% + var(--u)*24) 0,100% 0,100% calc(var(--u)*338),calc(50% - var(--u)*58) calc(var(--u)*392))}
+.hp-c{clip-path:polygon(0 calc(var(--u)*440),calc(50% - var(--u)*250) calc(var(--u)*333),calc(50% - var(--u)*45) calc(var(--u)*400),calc(50% - var(--u)*100) 100%,0 100%)}
+.hp-g{clip-path:polygon(calc(50% - var(--u)*250) calc(var(--u)*412),100% calc(var(--u)*348),100% 100%,calc(50% - var(--u)*90) 100%,calc(50% - var(--u)*35) calc(var(--u)*400));background:#01305F}
+.hp img{object-fit:cover}
+.hp-w img{left:0;top:0;width:calc(50% + var(--u)*14);height:calc(var(--u)*431)}
+.hp-l img{right:0;top:0;width:calc(50% + var(--u)*60);height:calc(var(--u)*393);object-position:50% 70%}
+.hp-c img{--e:calc((50vw - var(--u)*20)*.0867);left:0;bottom:calc(var(--e)*-1);width:calc(50% - var(--u)*20);height:calc(var(--u)*300 + var(--e));object-position:50% 100%}
+.hp-g img{right:0;bottom:0;width:max(var(--u)*910,52vw);height:calc(var(--u)*285);object-position:50% 74%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 36%);mask-image:linear-gradient(90deg,transparent 4%,#000 36%)}
+/* 가운데 남색 바탕, 밧줄을 탄 작업자, 회사 이름에 부딪히는 물줄기 */
+.hs-m{--mx:calc(var(--u)*376);--my:calc(var(--u)*206);background:radial-gradient(var(--mx) var(--my) at calc(50% + var(--u)*10) calc(var(--u)*308),rgba(1,36,84,.98) 46%,rgba(1,36,84,.78) 66%,rgba(1,36,84,0))}
+.hs-r img{width:var(--w);height:auto;left:calc(50% - var(--u)*328 - var(--w)*.9608);top:calc(var(--u)*278 - var(--w)*1.1493)}
+.hs-w{left:calc(50% - var(--u)*350);top:calc(var(--u)*150);width:calc(var(--u)*220)}
+.hs-w img{width:100%;height:auto}
+/* 종목 이름. 사진 위에서도 또렷하게 뒤를 조금 어둡게 한다 */
+.hp b{position:absolute;font-size:clamp(1.2rem,var(--u)*44,3rem);font-weight:900;line-height:1;letter-spacing:-.035em;white-space:nowrap;transform:skewX(-9deg);text-shadow:0 0 3px #01264C,0 .05em .15em rgba(1,30,62,.95),0 0 .3em rgba(1,30,62,.9),0 0 .5em rgba(1,30,62,.8)}
+.hp b::before{content:"";position:absolute;top:.06em;left:-.38em;width:.16em;height:.96em;background:#38B6FF}
+.hp-l b::before,.hp-g b::before{left:auto;right:-.38em}
+.hp b::after{content:"";position:absolute;z-index:-1;inset:-1.9em -4.4em -2.9em -2.6em;background:radial-gradient(farthest-side at var(--x,0) var(--y,100%),rgba(1,32,76,.93) 24%,rgba(1,32,76,0))}
+.hp-l b::after,.hp-g b::after{--x:100%;inset:-1.9em -2.6em -2.9em -4.4em}
+.hp-l b::after{--y:0}
+.hp-c b::after,.hp-g b::after{top:-2.9em;bottom:-1.9em}
+.hp-g b::after{top:-3.4em;left:-5.8em;background:radial-gradient(farthest-side at 100% 100%,rgba(1,32,76,.95) 34%,rgba(1,32,76,0))}
+.hp-w b::after{inset:-1.1em -1.6em;background:radial-gradient(closest-side,rgba(1,38,90,.4) 30%,rgba(1,38,90,0))}
+.hp-w b{left:calc(50% - var(--u)*280 - var(--w)*.473);top:calc(var(--u)*34)}
+.hp-l b{right:calc(var(--u)*50);top:calc(var(--u)*34)}
+.hp-c b{left:calc(var(--u)*54);bottom:calc(var(--u)*38)}
+.hp-g b{right:calc(var(--u)*50);bottom:calc(var(--u)*38)}
+/* 회사 이름과 전화번호 */
+.hs-t{position:absolute;z-index:2;left:50%;top:calc(var(--u)*297);transform:translate(-50%,-50%);display:grid;justify-items:center;pointer-events:none}
+.hs h1{display:grid;justify-items:center;font-size:max(var(--u)*36,1.05rem);font-weight:900;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.hs h1 span:first-child{transform:skewX(-9deg);text-shadow:0 0 3px #01264C,0 .05em .15em rgba(1,30,62,.95)}
+.hs h1 svg{width:calc(var(--u)*510);max-width:none;height:auto;margin-top:calc(var(--u)*9);overflow:visible;filter:drop-shadow(0 0 1px rgba(0,30,72,.9)) drop-shadow(0 calc(var(--u)*3) 0 rgba(0,20,48,.85)) drop-shadow(0 calc(var(--u)*8) calc(var(--u)*12) rgba(0,16,40,.6))}
+.hs-n{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:.24em;box-sizing:border-box;min-width:calc(var(--u)*474);min-height:max(var(--u)*76,2.4rem);padding:0 .32em;margin-top:calc(var(--u)*14);border-radius:calc(var(--u)*10);background:#fff;color:var(--navy);font-size:calc(var(--u)*54);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;transform:skewX(-9deg);box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(0,16,40,.5)}
+.hs-n b{font-weight:900}
+.hs-n>*{transform:skewX(9deg)}
+.hs-n .i{width:.8em;height:.8em;color:#0A7BD0}
+/* 그림 아래 설명 줄 */
+.hero-w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:2.4rem;min-height:var(--b)}
+.hero-s{font-size:1.6rem;font-weight:900;line-height:1.3;letter-spacing:-.025em;color:var(--navy)}
+.hero-p{margin-top:.15rem;font-size:1.12rem;font-weight:700;line-height:1.55;color:var(--ink)}
 .hero-b{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero .hero-b{justify-content:center;margin-top:1rem}
+.hero .hero-b{grid-area:1/2/3/3;flex-wrap:nowrap;margin:0}
+@media(min-width:1081px){.hero .hero-b b{display:none}}
+@media(hover:hover){.hp img{transition:transform .5s}.hp:hover img{transform:scale(1.035)}.hs-n:hover{background:#E4F2FF}}
+.hp:focus-visible{outline:0}
+.hp:focus-visible b,.hs-n:focus-visible{outline:3px solid #fff;outline-offset:.25em}
 .wave{position:absolute;left:0;width:100%;height:4.6rem;pointer-events:none}
-.wave-btm{bottom:-1px;color:#fff;fill:currentColor}
 .wave-top{bottom:calc(100% - 1px);color:var(--navy);fill:currentColor}
 
 /* 서비스 고르기 */
@@ -314,6 +362,7 @@ p,li,dd,figcaption{text-wrap:pretty}
 .ft-n{display:flex;gap:4rem;justify-content:flex-end}
 .ft-n a{display:inline-block;padding:.2rem 0;text-decoration:none}
 .ft-n a:hover{text-decoration:underline}
+.ft-n .ch{display:inline-flex;align-items:center;gap:.5rem;vertical-align:top}
 .ft-i,.ft-c{grid-column:1/-1}
 .ft-i{padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
 .ft-i i{display:inline-block;width:1px;height:.9em;margin:0 .7rem;background:rgba(255,255,255,.4);vertical-align:-.05em}
@@ -457,9 +506,6 @@ p,li,dd,figcaption{text-wrap:pretty}
 @media(max-width:1080px){
   .svcs{grid-template-columns:repeat(2,1fr)}
   .worry,.hows,.gear,.cost{grid-template-columns:repeat(2,1fr)}
-  .hero h1{font-size:3.3rem}
-  .hero{--t:clamp(13.5rem,100vh - 19.4rem,35rem);--p:max(var(--t)/.6115,44rem,100vw/2.318)}
-  .hero br.n{display:inline}
   .cta-in{gap:2.4rem}
   .cta-num{font-size:7rem}
   .con{grid-template-columns:minmax(0,1fr)}
@@ -489,15 +535,20 @@ p,li,dd,figcaption{text-wrap:pretty}
   .h2{font-size:1.72rem}
   .sub{font-size:1.1rem}
   .h2+*:not(.sub),.sub+*{margin-top:1.6rem}
-  .bar{display:none}
-  .hd-in{min-height:4.5rem}
+  /* 맨 위 띠에는 유튜브, 인스타그램, 블로그 단추만 큼직하게 둔다 */
+  .bar p,.bar .ch-kakao{display:none}
+  .bar-in{width:100%;gap:0;min-height:0}
+  .bar-l{flex:1 1 auto;justify-content:center;gap:.45rem;min-height:2.65rem;font-size:min(1rem,4.6vw);font-weight:700}
+  .bar-l+.bar-l{border-left:1px solid rgba(255,255,255,.25)}
+  .hd-in{min-height:4.25rem}
+  .nav-m .nav{padding-top:.3rem}
+  .nav-m .nav a,.nav-m .nav button{min-height:3.2rem}
+  .nav-m .nav .has-sub ul a{min-height:2.9rem}
+  .nav-m .nav-s{padding-top:.8rem}
   .brand{gap:min(.6rem,2.4vw)}
   .brand img:first-child{width:min(3.5rem,14.5vw);height:auto;aspect-ratio:1}
   .brand-w{width:min(6.3rem,27vw)}
   .hd-in .burger{flex:none;padding:0 min(1rem,3.4vw);font-size:min(1.15rem,5.4vw)}
-  .hero-k{font-size:1.15rem}
-  .hero h1{font-size:2.55rem;line-height:1.25}
-  .hero-p{font-size:1.2rem}
   .hero-b{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;max-width:24rem}
   .wave{height:2.8rem}
   .btn-l{padding-inline:.6rem;font-size:min(1.25rem,5.3vw)}
@@ -545,12 +596,17 @@ p,li,dd,figcaption{text-wrap:pretty}
   .cta h2{font-size:1.8rem}
   .cta-b{grid-template-columns:minmax(0,1fr);width:100%;max-width:24rem}
   .cta-b .btn{min-height:3.8rem;font-size:min(1.25rem,5.6vw)}
-  .ft-n{gap:2.4rem}
+  .ft-n{display:grid;grid-template-columns:auto 1fr;gap:0 2.4rem}
+  .ft-n ul:first-child{grid-row:1/3}
   .ft-i i{display:block;width:0;height:0;margin:0}
-  .top{padding-bottom:2.2rem}
-  .top-s{padding-bottom:.6rem}
-  .top h1{font-size:2.2rem}
-  .top h1+p{font-size:1.18rem;text-wrap:balance}
+  .top{padding:.7rem 0 2.2rem}
+  .top-s{padding-bottom:0}
+  .top-s+.sec{padding-top:2.4rem}
+  .top h1{margin-top:.5rem;font-size:2.2rem}
+  .top h1+p{margin-top:.55rem;font-size:1.18rem;text-wrap:balance}
+  .top .hero-b{margin-top:1.2rem}
+  .top .top-k{margin-top:.6rem}
+  .top .top-k+h1{margin-top:.2rem}
   .jump{padding:1rem}
   .jump b{width:100%}
   .checks{grid-template-columns:1fr}
@@ -568,52 +624,52 @@ p,li,dd,figcaption{text-wrap:pretty}
   .form legend i,.fld label i{display:block;margin:.15rem 0 0}
   .fld2,.out-b,.cost{grid-template-columns:1fr}
 }
-/* 휴대폰과 태블릿의 첫 화면: 건물 아래에 설명과 단추를 따로 놓는다.
-   1~4줄 하늘과 제목, 5줄 건물(눕히면 벽), 6~8줄 설명, 9줄 큰 단추. ::after가 1~8줄을 첫 화면만큼 벌려 큰 단추는 처음 열었을 때 보이지 않고, 조금 내리면 나온다.
-   --h는 첫 화면에서 빼야 할 머리와 맨 아래 전화·문자·카톡 띠의 높이 */
-@media(max-width:1080px) and (orientation:portrait),(max-width:900px),(max-height:500px) and (orientation:landscape){
-  .hero{--h:8rem;display:grid;grid-template:1.5rem minmax(0,1fr) auto auto auto minmax(0,1fr) auto minmax(0,1fr) auto/minmax(0,1fr);background:#fff}
-  .hero::after{content:"";grid-area:1/1/9/2;min-height:calc(100vh - var(--h));min-height:calc(100svh - var(--h));pointer-events:none}
-  .hero-w{display:contents}
-  .hero-p{grid-area:7/1;margin-top:.7rem}
-  .hero .hero-b{grid-area:9/1;margin:1.2rem auto 0;padding-bottom:.4rem}
-  .hero .wave{grid-row:5/6}
-  .hero br.n{display:inline}
+/* 화면이 좁으면 설명 줄을 그림 아래에 가운데로 놓는다 */
+@media(max-width:1080px){
+  .hero-w{display:block;min-height:0;padding:1.7rem 0 .4rem;text-align:center}
+  .hero-s{font-size:1.7rem}
+  .hero-p{margin-top:.4rem;font-size:1.2rem;line-height:1.6}
+  .hero .hero-b{justify-content:center;margin:1.2rem auto 0}
 }
+/* 맨 위 띠, 머리, 맨 아래 전화·문자·카톡 띠를 뺀 만큼 그림을 채운다 */
 @media(max-width:900px){.hero{--h:11.8rem}}
-@media(max-width:700px){.hero{--h:8.3rem}}
-/* 세운 화면: 하늘 위에 글씨를 놓고, 그 아래에 건물을 통째로 보인다.
-   --a는 하늘과 제목의 높이, --q는 설명이 차지하는 높이, --f는 건물까지 놓고 첫 화면에 남는 높이.
-   남는 높이에 설명이 다 들어가지 않으면(글이 중간에서 잘리면) 하늘을 --x만큼 키워 설명을 통째로 첫 화면 아래에 둔다
-   사진(hero-tall, 2056×1596)에서 지붕 꼭대기는 아래에서 1203칸이다. 그 위 하늘은 picture::before가 이어 그리고, 사진 위쪽 끝은 서서히 비쳐 이음매가 없다 */
-@media(max-width:1080px) and (orientation:portrait){
-  .hero{--a:13.8rem;--q:4.8rem;--f:calc(100vh - var(--h) - var(--a) - 58.52vw);--x:clamp(0px,(var(--q) - var(--f))*999,max(0px,var(--f)));grid-template-rows:calc(1.5rem + var(--x)*.4) minmax(0,1fr) auto auto auto minmax(0,1fr) auto minmax(0,1fr) auto}
-  .hero-t,.hero-t .wrap{display:contents}
-  .hero::before{content:"";grid-area:5/1;aspect-ratio:2056/1203}
-  .hero picture{grid-row:1/6;background:#0B4587}
-  .hero picture::before{content:"";position:absolute;inset:auto 0 0;aspect-ratio:2056/2736;background:linear-gradient(to top,#2C74C7 45.2%,#256EC2 49.6%,#2069BD 54.3%,#1B64B7 59.8%,#165DAE 67.1%,#1255A3 76.2%,#0D4D96 85.4%,#0C498E 92.7%,#0B4587)}
-  .hero picture img{left:0;top:auto;bottom:0;width:100%;height:auto;aspect-ratio:2056/1596;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 13%);mask-image:linear-gradient(transparent,#000 13%)}
-  .hero-k,.hero h1{color:#fff;text-shadow:0 .05em .35em rgba(1,30,60,.5)}
-  .hero-k{grid-area:3/1}
-  .hero h1{grid-area:4/1;padding-bottom:calc(.6rem + var(--x)*.6)}
-}
-@media(max-width:700px) and (orientation:portrait){.hero{--a:14.65rem;--q:8.7rem}}
-@supports(height:1svh){@media(max-width:1080px) and (orientation:portrait){.hero{--f:calc(100svh - var(--h) - var(--a) - 58.52vw)}}}
-/* 맨 아래 띠가 없는 큰 태블릿: 단추까지 첫 화면에 다 들어가면 그대로 보이고, 잘릴 때만 첫 화면 아래로 내린다 */
-@media(min-width:901px) and (max-width:1080px) and (orientation:portrait){.hero::after{min-height:clamp(0px,(10.8rem - var(--f))*999,100vh - var(--h));min-height:clamp(0px,(10.8rem - var(--f))*999,100svh - var(--h))}}
-/* 눕힌 휴대폰과 낮은 창: 제목은 유리창 위에 두고, 벽이 끝나는 곳에서 사진을 맺는다 */
+@media(max-width:700px){.hero{--h:10.7rem}}
 @media(max-width:900px) and (orientation:landscape),(max-height:500px) and (orientation:landscape){
-  .hero{--t:clamp(9.4rem,100vh - var(--h),40vw);--p:max(var(--t)/.6115,27.5rem,100vw/2.318);grid-template-rows:auto 0 0 0 auto minmax(0,1fr) auto minmax(0,1fr) auto}
-  .hero-t{grid-area:1/1}
-  .hero h1{font-size:clamp(2rem,min(11vh,5.6vw),3.3rem)}
-  .hero::before{content:"";grid-area:5/1;height:calc(var(--p)*.262 + 2.4rem)}
-  .hero picture{bottom:auto;height:calc(var(--t) + var(--p)*.262 + 2.4rem);overflow:hidden}
-  .hero .wave{height:2.8rem}
-  .hero br.m{display:none}
+  .hero{--H:clamp(9.6rem,var(--vh) - var(--h),52.6vw)}
+  .hs h1 svg{width:max(var(--u)*510,11rem)}
+  .hs-m{--mx:max(var(--u)*376,10.4rem);--my:max(var(--u)*206,5.4rem)}
+  .hs-n{min-height:max(var(--u)*76,2.6rem);font-size:max(var(--u)*54,1.35rem)}
+}
+@media(max-height:370px) and (orientation:landscape){.hs h1 span:first-child{display:none}}
+/* 세운 화면(휴대폰, 태블릿): 위에 외벽과 상업시설, 가운데 이름 띠, 아래에 카페트와 유리창.
+   --n은 회사 이름 글자 크기, --B는 이름 띠의 높이, --T는 위아래 사진 칸의 높이, --d는 띠가 기운 정도, --g는 흰 사선 굵기의 반 */
+@media(max-width:1080px) and (orientation:portrait){
+  .hero{--H:max(20rem,var(--vh) - var(--h));--n:min(25vw,var(--H)*.165);--B:max(var(--n)*2.36,9.4rem);--T:calc((var(--H) - var(--B))/2);--d:3.2vw;--g:.16rem;--P:calc(var(--T) + var(--d))}
+  .hp-w,.hs-r{clip-path:polygon(0 0,calc(54% - var(--g)) 0,calc(46% - var(--g)) calc(var(--T) + var(--d)*.08 - var(--g)*2),0 calc(var(--P) - var(--g)*2))}
+  .hp-l{clip-path:polygon(calc(54% + var(--g)) 0,100% 0,100% calc(var(--T) - var(--d) - var(--g)*2),calc(46% + var(--g)) calc(var(--T) + var(--d)*.08 - var(--g)*2))}
+  .hs-m{clip-path:polygon(0 var(--P),100% calc(var(--T) - var(--d)),100% calc(100% - var(--P)),0 calc(100% - var(--T) + var(--d)));background:radial-gradient(70% 60% at 50% 50%,#0A56A6,rgba(10,86,166,0)),#012F69}
+  .hp-c{clip-path:polygon(0 calc(100% - var(--T) + var(--d) + var(--g)*2),calc(54% - var(--g)) calc(100% - var(--T) - var(--d)*.08 + var(--g)*2),calc(46% - var(--g)) 100%,0 100%)}
+  .hp-g{clip-path:polygon(calc(54% + var(--g)) calc(100% - var(--T) - var(--d)*.08 + var(--g)*2),100% calc(100% - var(--P) + var(--g)*2),100% 100%,calc(46% + var(--g)) 100%)}
+  .hp-w img{width:56%;height:var(--P)}
+  .hp-l img{--w:max(var(--T)*1.9,76vw);left:calc(73% - var(--w)*.6);right:auto;top:calc(var(--T)*.56 - var(--w)*.4617);width:var(--w);height:auto}
+  .hp-c img{--w:calc(var(--P)*2.3);left:calc(27.5% - var(--w)*.56);bottom:0;width:var(--w);height:auto}
+  .hp-g img{--w:max(var(--P)*2.341,74vw);left:calc(73% - var(--w)*.6131);right:auto;bottom:calc(var(--P)*-.085);width:var(--w);height:auto;-webkit-mask-image:none;mask-image:none}
+  .hs{--r:min(var(--P)*1.15,47vw)}
+  .hs-r img{width:var(--r);left:calc(var(--r)*-.04);top:calc(var(--P) + .2rem - var(--r)*1.63265)}
+  .hs-w{left:calc(var(--r)*.86735);top:calc(var(--P) + .2rem - var(--r)*.6729);width:calc(var(--r)*.29155)}
+  .hp b{font-size:max(min(1.3rem,5.9vw),3.8vw)}
+  .hp-w b{left:calc(var(--r)*.445 + max(1.1rem,2.7vw));top:.95rem}
+  .hp-l b{right:1.15rem;top:.95rem}
+  .hp-c b{left:1.2rem;bottom:.95rem}
+  .hp-g b{right:1.15rem;bottom:.95rem}
+  .hs-t{top:50%}
+  .hs h1{font-size:max(var(--n)*.235,1.05rem)}
+  .hs h1 svg{width:calc(var(--n)*3.4);margin-top:calc(var(--n)*.07)}
+  .hs-n{min-width:calc(var(--n)*3.16);min-height:max(var(--n)*.53,2.6rem);margin-top:calc(var(--n)*.12);border-radius:.45rem;font-size:max(var(--n)*.36,1.55rem)}
 }
 @media(max-height:500px) and (orientation:landscape){.bar{display:none}.hero{--h:5.2rem}}
 @media(max-width:900px) and (max-height:500px) and (orientation:landscape){.hero{--h:9rem}}
-@media(max-width:700px) and (max-height:500px) and (orientation:landscape){.hero{--h:8.3rem}}
+@media(max-width:700px) and (max-height:500px) and (orientation:landscape){.hero{--h:8.05rem}}
 /* 움직임을 줄이도록 정한 기기 */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc,.case,.fab,.faq summary .i,.clip video{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.svc,.hp img,.case,.fab,.faq summary .i,.clip video{transition:none}}
 .still .chain-a.swing{animation:none}
