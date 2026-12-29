@@ -30,6 +30,13 @@ SVC = {s['key']: s for s in SERVICES}
 BYID = {c['id']: c for c in CASES}
 SHORT = dict(wall='외벽', window='유리창', carpet='카페트·잔디', completion='준공', commercial='상업시설', odor='냄새', special='특수')
 esc = html.escape
+# 광고 부정클릭 방지(SMART IP). 받은 설치 코드 그대로이며, 그쪽 서버가 느려도 홈페이지가 기다리지 않게 async 만 붙였다
+SMART = f'''
+<!--// smip Start //-->
+<script>var smipHomeCode="{S["smartip"]}";</script>
+<script src="https://miracleintip.com/smip_log.js" async></script>
+<noscript><img src="https://miracleintip.com/ip_collect/insert.html?smipHomeCode={S["smartip"]}" alt="" style="display:none;width:0;height:0" referrerpolicy="unsafe-url"></noscript>
+<!--// smip End //-->''' if S['smartip'] else ''
 
 
 # ───────── 파일 도우미
@@ -335,7 +342,7 @@ def shell(path, title, desc, body, active='', depth=0, ld=None, base=None):
 </head>
 <body>
 {sprite(inner)}
-{inner}
+{inner}{SMART}
 </body>
 </html>
 ''')
@@ -597,10 +604,16 @@ def notfound():
 
 
 def moved(path, to, title):
-    """옛 홈페이지의 주소로 들어온 사람을 새 주소로 보낸다"""
+    """옛 홈페이지의 주소로 들어온 사람을 새 주소로 보낸다.
+
+    광고를 누르고 온 표시(주소의 ? 뒤)를 함께 넘기고, 새 쪽에서 처음 들어온 사람으로 세도록 거쳐 온 주소는 남기지 않는다
+    """
+    page, _, spot = to.partition('#')
+    go = f'"{page}"+location.search' + (f'+"#{spot}"' if spot else '')
     write(path, f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | 클린앵커</title>
-<link rel="canonical" href="{S["url"]}{to.replace("index.html", "")}"><meta http-equiv="refresh" content="0;url={to}"></head>
+<link rel="canonical" href="{S["url"]}{to.replace("index.html", "")}"><meta name="referrer" content="no-referrer">
+<script>location.replace({go})</script><noscript><meta http-equiv="refresh" content="0;url={to}"></noscript></head>
 <body style="font:700 1.25rem/1.6 sans-serif;padding:2rem"><a href="{to}">{title} 보러 가기</a></body></html>
 ''')
 

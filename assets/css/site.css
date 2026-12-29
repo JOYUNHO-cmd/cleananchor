@@ -367,6 +367,17 @@ p,li,dd,figcaption{text-wrap:pretty}
 .ft-i,.ft-c{grid-column:1/-1}
 .ft-i{padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
 .ft-i i{display:inline-block;width:1px;height:.9em;margin:0 .7rem;background:rgba(255,255,255,.4);vertical-align:-.05em}
+/* 광고 부정클릭 방지(SMART IP) 표시. 원래는 화면 왼쪽 위에 붙어 다니며 로고와 유튜브 버튼을 가린다.
+   넓은 화면은 맨 위 띠의 빈자리에, 좁은 화면은 맨 아래 회사 정보 밑에 둔다 */
+body #smipImgDiv{position:static;display:flex;align-items:center;gap:.5rem;margin-top:-2.2rem;padding:0 max(1.1rem,50% - 34rem) 1.6rem;background:var(--deep);color:#CFE2F0;font-size:.95rem;line-height:1.2}
+#smipImgDiv img{width:5rem;height:auto}
+#smipImgDiv img[src$="big-line.png"]{aspect-ratio:116/28;object-fit:cover;object-position:0 0}
+#smipImgDiv img[src$="sm-line.png"]{margin-left:-.24rem}
+#smipImgDiv:has(img)::after{content:"부정클릭 방지 작동 중"}
+@media(min-width:1081px) and (min-height:501px){
+  body #smipImgDiv{position:absolute;z-index:1;top:0;left:calc(50% - min(50% - 1.1rem,34rem) + 13.2rem);height:2.8rem;margin:0;padding:0;background:none;font-size:.85rem}
+  #smipImgDiv img{width:4.7rem}
+}
 
 /* 화면에 떠 있는 문의 단추 */
 .dock{display:none}

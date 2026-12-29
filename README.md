@@ -24,6 +24,11 @@
 `cleananchor.com`은 가비아에 등록되어 있고, 가비아 DNS 관리에서 깃허브로 연결합니다. 저장소의 `CNAME` 파일에 이 도메인이 적혀 있으며 `tools/build.py`가 만듭니다.
 가비아에 있는 MX와 TXT 줄은 회사 메일(하이웍스)에 쓰는 것이므로 지우지 않습니다.
 
+## 광고 부정클릭 방지 (SMART IP)
+
+옛 홈페이지에서 쓰던 SMART IP 코드를 모든 쪽에 넣었습니다. 방문자의 IP와 들어온 주소, 광고를 누르고 왔는지를 SMART IP(`miracleintip.com`)로 보냅니다.
+그만 쓸 때는 `tools/content_site.py`의 `smartip`을 `''`로 비우고 다시 만듭니다. 표시 자리는 `assets/css/site.css`의 `smipImgDiv`에 있습니다.
+
 ## 내용 고치기
 
 | 바꿀 것 | 고칠 파일 |

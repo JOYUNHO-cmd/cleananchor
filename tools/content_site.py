@@ -13,6 +13,7 @@ SITE = dict(
     insta='https://www.instagram.com/clean_youngman_/', blog='https://blog.naver.com/cleananchor',
     biz='567-12-02936', bizname='청소업체 클린앵커',
     addr='경기도 고양시 덕양구 동축로 70, B동 4층 B-A-04-43호', addr2='동산동, 현대프리미어캠퍼스',
+    smartip='smip20260226S0846T5019',       # 광고 부정클릭 방지(SMART IP) 코드. 그만 쓸 때는 '' 로 비운다
 )
 
 # 전·후 비교 사진 (assets/img/compare/<이름>-a.webp = 전, -b.webp = 후)
