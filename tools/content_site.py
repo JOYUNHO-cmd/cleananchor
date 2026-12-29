@@ -6,7 +6,7 @@
 """
 
 SITE = dict(
-    url='https://joyunho-cmd.github.io/cleananchor/',
+    url='https://cleananchor.com/',
     name='클린앵커', full='종합청소업체 클린앵커', ceo='박규태',
     tel='010-8137-1102', tel2='1533-9504', email='cleananchor@naver.com',
     kakao='https://pf.kakao.com/_HWxfWn', youtube='https://www.youtube.com/@cleananchor',

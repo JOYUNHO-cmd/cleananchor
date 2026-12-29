@@ -1,7 +1,7 @@
 # 클린앵커 홈페이지
 
 종합청소업체 클린앵커의 홈페이지입니다.
-주소: https://joyunho-cmd.github.io/cleananchor/
+주소: https://cleananchor.com/ (예전 주소 https://joyunho-cmd.github.io/cleananchor/ 로 들어와도 이곳으로 옵니다)
 
 `main` 가지에 올리면 GitHub Pages가 1~2분 안에 위 주소에 반영합니다.
 
@@ -15,8 +15,14 @@
 | 현장 사례 52곳 | `cases.html`(목록), `cases/` 폴더(현장마다 한 쪽) |
 | 견적 문의 | `contact.html` |
 | 없는 주소로 왔을 때 | `404.html` |
+| 옛 홈페이지 주소로 왔을 때 | `services.html`, `portfolio.html` (새 쪽으로 보내 줍니다) |
 
 위 `.html` 파일은 모두 자동으로 만들어집니다. **직접 고치면 다음에 만들 때 지워지므로** 아래 내용 파일을 고칩니다.
+
+## 도메인
+
+`cleananchor.com`은 가비아에 등록되어 있고, 가비아 DNS 관리에서 깃허브로 연결합니다. 저장소의 `CNAME` 파일에 이 도메인이 적혀 있으며 `tools/build.py`가 만듭니다.
+가비아에 있는 MX와 TXT 줄은 회사 메일(하이웍스)에 쓰는 것이므로 지우지 않습니다.
 
 ## 내용 고치기
 

@@ -596,6 +596,15 @@ def notfound():
     shell('404.html', '찾으시는 페이지가 없습니다 | 클린앵커', '주소가 바뀌었거나 잘못 적힌 것 같습니다.', body, base=urlsplit(S['url']).path)
 
 
+def moved(path, to, title):
+    """옛 홈페이지의 주소로 들어온 사람을 새 주소로 보낸다"""
+    write(path, f'''<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | 클린앵커</title>
+<link rel="canonical" href="{S["url"]}{to.replace("index.html", "")}"><meta http-equiv="refresh" content="0;url={to}"></head>
+<body style="font:700 1.25rem/1.6 sans-serif;padding:2rem"><a href="{to}">{title} 보러 가기</a></body></html>
+''')
+
+
 # ───────── 검사
 def check(pages):
     bad = []
@@ -644,8 +653,12 @@ def main():
     pages = ['index.html', 'about.html', 'cases.html', 'contact.html'] + [f'service-{s["key"]}.html' for s in SERVICES] + [f'cases/{c["id"]}.html' for c in CASES]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'<url><loc>{S["url"]}{"" if x == "index.html" else x}</loc></url>\n' for x in pages) + '</urlset>\n')
+    # 깃허브는 이 파일에 적힌 도메인으로 홈페이지를 연다
+    write('CNAME', urlsplit(S['url']).hostname + '\n')
+    moved('services.html', 'index.html#services', '청소 서비스')
+    moved('portfolio.html', 'cases.html', '현장 사례')
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {S["url"]}sitemap.xml\n')
-    bad = check(pages + ['404.html'])
+    bad = check(pages + ['404.html', 'services.html', 'portfolio.html'])
     print(f'{len(pages) + 1}쪽을 만들었습니다. 현장 {len(CASES)}곳, 사진 {sum(len(c["photos"]) for c in CASES)}장.')
     if bad:
         print('고칠 것:', *bad, sep='\n  ')
